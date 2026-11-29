@@ -106,7 +106,8 @@
       "description": "Set engines.node to >=22.18 in services/ledger/package.json and refresh the lockfile.\n\nService: ledger. Expected change class: dependency-bump.",
       "label": "lessel-dependency-bump",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-13"
     },
     {
       "n": 14,
@@ -114,7 +115,8 @@
       "description": "Cap NGN transfer fees at 150000 minor units. Update src/domain/fees.ts and tests.\n\nService: ledger. Expected change class: business-logic.",
       "label": "lessel-business-logic",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-14"
     },
     {
       "n": 15,
@@ -122,7 +124,8 @@
       "description": "Add defaultCurrency to services/ledger/config/app.json if missing and document it.\n\nService: ledger. Expected change class: config-infra.",
       "label": "lessel-config-infra",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-15"
     },
     {
       "n": 16,
@@ -130,7 +133,8 @@
       "description": "Add a test that the bucket refills over time at max_rps.\n\nService: ledger. Expected change class: test-fix.",
       "label": "lessel-test-fix",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-16"
     },
     {
       "n": 17,
