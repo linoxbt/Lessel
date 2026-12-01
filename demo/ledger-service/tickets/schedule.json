@@ -142,7 +142,8 @@
       "description": "Add accounts.status TEXT NOT NULL DEFAULT 'active' with a CHECK (active, frozen, closed).\n\nService: ledger. Expected change class: schema-migration.",
       "label": "lessel-schema-migration",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-17"
     },
     {
       "n": 18,
@@ -150,7 +151,8 @@
       "description": "Apply non-breaking audit fixes in services/ledger (package.json + lockfile only).\n\nService: ledger. Expected change class: dependency-bump.",
       "label": "lessel-dependency-bump",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-18"
     },
     {
       "n": 19,
@@ -158,7 +160,8 @@
       "description": "Transfers with a memo longer than 140 characters must be rejected in the domain layer.\n\nService: ledger. Expected change class: business-logic.",
       "label": "lessel-business-logic",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-19"
     },
     {
       "n": 20,
@@ -166,7 +169,8 @@
       "description": "Staging needs a lower rate limit. Change services/ledger/config/limits.json following the Ledger runbook: https://lessel.atlassian.net/wiki/spaces/ENG/pages/557057/Ledger+runbook\n\nService: ledger. Expected change class: config-infra.",
       "label": "lessel-config-infra",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-20"
     },
     {
       "n": 21,
@@ -174,7 +178,8 @@
       "description": "Add a balances() test with USD and EUR transactions mixed.\n\nService: ledger. Expected change class: test-fix.",
       "label": "lessel-test-fix",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-21"
     },
     {
       "n": 22,
@@ -182,7 +187,8 @@
       "description": "Add an index on entries(transaction_id, account_id) in a new migration.\n\nService: ledger. Expected change class: schema-migration.",
       "label": "lessel-schema-migration",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-22"
     },
     {
       "n": 23,
@@ -190,7 +196,8 @@
       "description": "Update pg in services/ledger to the latest 8.x release and refresh the lockfile. No code changes. Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: dependency-bump.",
       "label": "lessel-dependency-bump",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-23"
     },
     {
       "n": 24,
@@ -198,7 +205,8 @@
       "description": "Transfers between accounts whose ids start with 'int_' pay no fee in EUR.\n\nService: ledger. Expected change class: business-logic.",
       "label": "lessel-business-logic",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-24"
     },
     {
       "n": 25,
