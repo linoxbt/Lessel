@@ -214,7 +214,8 @@
       "description": "Raise the ledger rate limit in services/ledger/config/limits.json for nightly batch jobs. Follow the rate-limit section of the Ledger runbook: https://lessel.atlassian.net/wiki/spaces/ENG/pages/557057/Ledger+runbook Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: config-infra.",
       "label": "lessel-config-infra",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-25"
     },
     {
       "n": 26,
@@ -222,7 +223,8 @@
       "description": "Add tests for fee rounding at exact half values in services/ledger/src/domain/*.test.ts. Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: test-fix.",
       "label": "lessel-test-fix",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-26"
     },
     {
       "n": 27,
@@ -230,7 +232,8 @@
       "description": "Create holds(id TEXT PRIMARY KEY, account_id TEXT REFERENCES accounts(id), amount_minor BIGINT, currency CHAR(3), expires_at TIMESTAMPTZ).\n\nService: ledger. Expected change class: schema-migration.",
       "label": "lessel-schema-migration",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-27"
     },
     {
       "n": 28,
@@ -238,7 +241,8 @@
       "description": "Run npm install in services/ledger to refresh package-lock.json against current semver ranges. Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: dependency-bump.",
       "label": "lessel-dependency-bump",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-28"
     },
     {
       "n": 29,
