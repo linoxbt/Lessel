@@ -250,7 +250,8 @@
       "description": "Add reverse(tx) in src/domain/ledger.ts that produces the exact opposite transaction, with tests.\n\nService: ledger. Expected change class: business-logic.",
       "label": "lessel-business-logic",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-29"
     },
     {
       "n": 30,
@@ -258,7 +259,8 @@
       "description": "Adjust burst in services/ledger/config/limits.json per the Ledger runbook guidance: https://lessel.atlassian.net/wiki/spaces/ENG/pages/557057/Ledger+runbook Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: config-infra.",
       "label": "lessel-config-infra",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-30"
     },
     {
       "n": 31,
@@ -266,7 +268,8 @@
       "description": "Add tests for invalid account ids and owners in services/ledger/src/routes/schema.test.ts. Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: test-fix.",
       "label": "lessel-test-fix",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-31"
     },
     {
       "n": 32,
@@ -274,7 +277,8 @@
       "description": "Add a nullable external_ref TEXT column with a unique partial index where it's not null.\n\nService: ledger. Expected change class: schema-migration.",
       "label": "lessel-schema-migration",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-32"
     },
     {
       "n": 33,
