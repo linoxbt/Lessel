@@ -286,7 +286,8 @@
       "description": "Set engines.node to >=22.18 in services/ledger/package.json and refresh the lockfile. Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: dependency-bump.",
       "label": "lessel-dependency-bump",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-33"
     },
     {
       "n": 34,
@@ -294,7 +295,8 @@
       "description": "EUR fees round half to even instead of half away from zero. Domain change with tests.\n\nService: ledger. Expected change class: business-logic.",
       "label": "lessel-business-logic",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-34"
     },
     {
       "n": 35,
@@ -302,7 +304,8 @@
       "description": "Add defaultCurrency to services/ledger/config/app.json if missing and document it. Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: config-infra.",
       "label": "lessel-config-infra",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-35"
     },
     {
       "n": 36,
@@ -310,7 +313,8 @@
       "description": "Add a test that the bucket refills over time at max_rps. Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: test-fix.",
       "label": "lessel-test-fix",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-36"
     },
     {
       "n": 37,
