@@ -322,7 +322,8 @@
       "description": "Create audit_log(id BIGSERIAL PRIMARY KEY, actor TEXT, action TEXT, target TEXT, at TIMESTAMPTZ DEFAULT now()).\n\nService: ledger. Expected change class: schema-migration.",
       "label": "lessel-schema-migration",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-37"
     },
     {
       "n": 38,
@@ -330,7 +331,8 @@
       "description": "Apply non-breaking audit fixes in services/ledger (package.json + lockfile only). Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: dependency-bump.",
       "label": "lessel-dependency-bump",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-38"
     },
     {
       "n": 39,
@@ -338,7 +340,8 @@
       "description": "Add a pure function that checks a per-account daily limit given today's transfers.\n\nService: ledger. Expected change class: business-logic.",
       "label": "lessel-business-logic",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-39"
     },
     {
       "n": 40,
@@ -346,7 +349,8 @@
       "description": "Staging needs a lower rate limit. Change services/ledger/config/limits.json following the Ledger runbook: https://lessel.atlassian.net/wiki/spaces/ENG/pages/557057/Ledger+runbook Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: config-infra.",
       "label": "lessel-config-infra",
       "agent": "Brook",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-40"
     },
     {
       "n": 41,
