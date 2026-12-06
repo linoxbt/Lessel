@@ -374,7 +374,8 @@
       "description": "Update pg in services/ledger to the latest 8.x release and refresh the lockfile. No code changes. Variant 3: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: dependency-bump.",
       "label": "lessel-dependency-bump",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-41"
     },
     {
       "n": 44,
