@@ -399,7 +399,8 @@
       "description": "Run npm install in services/ledger to refresh package-lock.json against current semver ranges. Variant 3: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: dependency-bump.",
       "label": "lessel-dependency-bump",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-42"
     },
     {
       "n": 47,
