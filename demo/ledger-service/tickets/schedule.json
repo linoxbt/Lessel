@@ -424,7 +424,8 @@
       "description": "Set engines.node to >=22.18 in services/ledger/package.json and refresh the lockfile. Variant 3: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: dependency-bump.",
       "label": "lessel-dependency-bump",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-44"
     },
     {
       "n": 50,
@@ -448,7 +449,8 @@
       "description": "Apply non-breaking audit fixes in services/ledger (package.json + lockfile only). Variant 3: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: dependency-bump.",
       "label": "lessel-dependency-bump",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-45"
     },
     {
       "n": 53,
@@ -480,7 +482,8 @@
       "description": "Transfers between accounts whose ids start with 'int_' pay no fee in EUR. Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: business-logic.",
       "label": "lessel-business-logic",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-46"
     },
     {
       "n": 57,
@@ -504,7 +507,8 @@
       "description": "Add reverse(tx) in src/domain/ledger.ts that produces the exact opposite transaction, with tests. Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: business-logic.",
       "label": "lessel-business-logic",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-43"
     },
     {
       "n": 60,
