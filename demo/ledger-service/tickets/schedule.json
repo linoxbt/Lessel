@@ -532,7 +532,8 @@
       "description": "EUR fees round half to even instead of half away from zero. Domain change with tests. Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: business-logic.",
       "label": "lessel-business-logic",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-47"
     },
     {
       "n": 63,
@@ -556,7 +557,8 @@
       "description": "Add a pure function that checks a per-account daily limit given today's transfers. Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: business-logic.",
       "label": "lessel-business-logic",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-48"
     },
     {
       "n": 66,
@@ -580,7 +582,8 @@
       "description": "POST /transfers must reject a transfer when the two accounts hold different currencies. Domain logic in src/domain. Variant 3: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: business-logic.",
       "label": "lessel-business-logic",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-49"
     },
     {
       "n": 69,
@@ -588,7 +591,8 @@
       "description": "Add an index on accounts(owner, currency). Variant 2: pick a different column, limit or test case than earlier tickets with this title.\n\nService: ledger. Expected change class: schema-migration.",
       "label": "lessel-schema-migration",
       "agent": "Atlas",
-      "status": "pending"
+      "status": "created",
+      "key": "PAY-50"
     },
     {
       "n": 70,
