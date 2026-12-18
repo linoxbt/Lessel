@@ -34,7 +34,7 @@ Both use Qwen3.8-27B through Fortytwo's OpenAI-compatible API (`https://api.fort
 | Service | URL | State |
 |---|---|---|
 | ledger staging + Postgres | https://ledger-staging-production-1c72d760.up.railway.app | Live. Migrations run on start; `/health` reports the deployed commit; the synthetic check passes against it |
-| A2A runner | https://agent-runner-production-b1b73150.up.railway.app | Live with git and a `/data` volume. Refuses every A2A request until you configure it (below). `agents-app/manifest.yml` already points here |
+| A2A runner | https://agent-runner-production-c7ec8e3d.up.railway.app | Live with git and a `/data` volume. Refuses every A2A request until you configure it (below). `agents-app/manifest.yml` already points here |
 
 Both services deploy from `main` of the GitHub repo, and each one redeploys only when its own folder changes.
 To finish the runner, set these in Railway (service `agent-runner` → Variables):

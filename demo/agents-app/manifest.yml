@@ -42,7 +42,7 @@ modules:
 
 remotes:
   - key: runner
-    baseUrl: https://agent-runner-production-b1b73150.up.railway.app # demo/runner on Railway (project lessel-demo)
+    baseUrl: https://agent-runner-production-c7ec8e3d.up.railway.app # demo/runner on Railway (project lessel-demo)
     operations:
       - compute
       - fetch
