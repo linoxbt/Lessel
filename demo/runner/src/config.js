@@ -32,8 +32,9 @@ export function loadConfig(file = process.env.RUNNER_CONFIG ?? path.join(ROOT, "
       maxIterations: a.maxIterations ?? 40,
       requireTests: a.requireTests === true,   // no PR unless the agent ran tests (a failing latest run always blocks)
       git: { authorName: a.gitAuthorName ?? `${a.name ?? id} (agent)`, authorEmail: a.gitAuthorEmail ?? `${id}@agents.invalid` },
-      bitbucket: { email: a.bitbucketEmail, token: env("bitbucketTokenEnv") },
-      confluence: { email: a.atlassianEmail, token: env("atlassianTokenEnv") },
+      // Emails may come from the config or, so they can be set as plain variables, from the named env var.
+      bitbucket: { email: a.bitbucketEmail ?? env("bitbucketEmailEnv"), token: env("bitbucketTokenEnv") },
+      confluence: { email: a.atlassianEmail ?? env("atlassianEmailEnv"), token: env("atlassianTokenEnv") },
       workdir: path.join(dataDir, "work", id, raw.repo?.slug ?? "repo"),
       mcpTokenFile: path.join(dataDir, "secrets", `mcp-${id}.json`),
     };
