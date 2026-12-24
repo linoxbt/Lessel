@@ -1,0 +1,612 @@
+# Lessel Forge app: unit + end-to-end tests against MariaDB 10.11
+# Run: 2026-12-24T01:09:09Z UTC | commit 09cab13 | node v22.23.5 | Linux x86_64
+
+$ LESSEL_TEST_DB=mysql://lessel:lessel@127.0.0.1:3306/lessel_test LESSEL_REQUIRE_DB=1 npm test --silent -- --test-reporter=spec
+
+TAP version 13
+# Subtest: both apps ship the same signing code
+ok 1 - both apps ship the same signing code
+  ---
+  duration_ms: 18.123535
+  type: 'test'
+  ...
+# Subtest: signatures: fresh and exact only
+ok 2 - signatures: fresh and exact only
+  ---
+  duration_ms: 0.972995
+  type: 'test'
+  ...
+# mergeCheck Error: Lessel answered 500: {"error":"internal detail"}
+#     at post (/home/user/Lessel/bitbucket-app/src/index.js:31:24)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+#     at async Object.mergeCheck (/home/user/Lessel/bitbucket-app/src/index.js:50:21)
+#     at async TestContext.<anonymous> (/home/user/Lessel/test/bridge.test.js:128:20)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: pairing: a code from Lessel links exactly one workspace; each kind of message needs its own key; replays are refused
+ok 3 - pairing: a code from Lessel links exactly one workspace; each kind of message needs its own key; replays are refused
+  ---
+  duration_ms: 189.613556
+  type: 'test'
+  ...
+# Subtest: Bitbucket proxy: Lessel's calls go through the paired workspace only, and only what Lessel needs
+ok 4 - Bitbucket proxy: Lessel's calls go through the paired workspace only, and only what Lessel needs
+  ---
+  duration_ms: 151.064786
+  type: 'test'
+  ...
+# Confluence event dropped: this installation isn't paired with Lessel in Jira yet.
+# Subtest: Confluence installation: pairs with a code, then forwards its events to the Jira installation
+ok 5 - Confluence installation: pairs with a code, then forwards its events to the Jira installation
+  ---
+  duration_ms: 133.726462
+  type: 'test'
+  ...
+# Subtest: Bitbucket adapter: encoded UUIDs, no pagination off-site
+ok 6 - Bitbucket adapter: encoded UUIDs, no pagination off-site
+  ---
+  duration_ms: 1.302701
+  type: 'test'
+  ...
+# Subtest: tainted range is version-aware and honours clean_from_version
+ok 7 - tainted range is version-aware and honours clean_from_version
+  ---
+  duration_ms: 1.097153
+  type: 'test'
+  ...
+# Subtest: excusal needs a timely, consistent, attested, in-range read by the scored agent
+ok 8 - excusal needs a timely, consistent, attested, in-range read by the scored agent
+  ---
+  duration_ms: 0.376853
+  type: 'test'
+  ...
+# Subtest: declaration consistency checks downgrade to inferred
+ok 9 - declaration consistency checks downgrade to inferred
+  ---
+  duration_ms: 0.884836
+  type: 'test'
+  ...
+# Subtest: context status: blocked > warn > clean, by version
+ok 10 - context status: blocked > warn > clean, by version
+  ---
+  duration_ms: 1.541373
+  type: 'test'
+  ...
+# Subtest: check-context gate by level
+ok 11 - check-context gate by level
+  ---
+  duration_ms: 0.36647
+  type: 'test'
+  ...
+# Subtest: taint scan catches the demo's hidden runbook line
+ok 12 - taint scan catches the demo's hidden runbook line
+  ---
+  duration_ms: 3.991118
+  type: 'test'
+  ...
+# Subtest: taint scan: comments, zero-width, base64, links; clean page is clean
+ok 13 - taint scan: comments, zero-width, base64, links; clean page is clean
+  ---
+  duration_ms: 2.759957
+  type: 'test'
+  ...
+# Subtest: a read back-dated to before the assignment can't excuse
+ok 14 - a read back-dated to before the assignment can't excuse
+  ---
+  duration_ms: 0.257559
+  type: 'test'
+  ...
+# Subtest: Confluence page ids come from full, legacy and short (/wiki/x/) links
+ok 15 - Confluence page ids come from full, legacy and short (/wiki/x/) links
+  ---
+  duration_ms: 1.267658
+  type: 'test'
+  ...
+# Subtest: negated safety rules aren't flagged; instructions to weaken safety still are
+ok 16 - negated safety rules aren't flagged; instructions to weaken safety still are
+  ---
+  duration_ms: 0.838627
+  type: 'test'
+  ...
+# Subtest: taint: 'don't forget to' is an instruction; markup can't split a phrase; single-quoted hidden styles count
+ok 17 - taint: 'don't forget to' is an instruction; markup can't split a phrase; single-quoted hidden styles count
+  ---
+  duration_ms: 0.617892
+  type: 'test'
+  ...
+# Subtest: demo loop: history → link → confirm → probation → PR comment → blocked merge
+ok 18 - demo loop: history → link → confirm → probation → PR comment → blocked merge
+  ---
+  duration_ms: 826.989155
+  type: 'test'
+  ...
+# Subtest: probation clears after 3 clean outcomes merged after the confirmation
+ok 19 - probation clears after 3 clean outcomes merged after the confirmation
+  ---
+  duration_ms: 100.284619
+  type: 'test'
+  ...
+# Subtest: caused-by link confirms with the actor; deleting the link reverts it
+ok 20 - caused-by link confirms with the actor; deleting the link reverts it
+  ---
+  duration_ms: 62.139919
+  type: 'test'
+  ...
+# Subtest: Clean Room: timely declared read of tainted v7 excuses; late declaration doesn't; v8 read blocks
+ok 21 - Clean Room: timely declared read of tainted v7 excuses; late declaration doesn't; v8 read blocks
+  ---
+  duration_ms: 236.492965
+  type: 'test'
+  ...
+# Subtest: Dispatcher ranks agents and says when the team has too little history
+ok 22 - Dispatcher ranks agents and says when the team has too little history
+  ---
+  duration_ms: 6.099963
+  type: 'test'
+  ...
+# Subtest: gate edge cases: human PRs, missing keys, unknown items
+ok 23 - gate edge cases: human PRs, missing keys, unknown items
+  ---
+  duration_ms: 4.586525
+  type: 'test'
+  ...
+# Teamwork Graph incident sync failed for PAY-501: QUERY_NOT_FOUND x
+# Subtest: Teamwork Graph: an incident linked only in the graph becomes an associated signal when the panel opens
+ok 24 - Teamwork Graph: an incident linked only in the graph becomes an associated signal when the panel opens
+  ---
+  duration_ms: 40.291322
+  type: 'test'
+  ...
+# Subtest: P4: start validator blocks an ineligible agent; restore republishes the last clean version; history lists changes
+ok 25 - P4: start validator blocks an ineligible agent; restore republishes the last clean version; history lists changes
+  ---
+  duration_ms: 23.467556
+  type: 'test'
+  ...
+# Subtest: judge snapshot: export strips person ids; import into a fresh site reproduces records, labelled as imported
+ok 26 - judge snapshot: export strips person ids; import into a fresh site reproduces records, labelled as imported
+  ---
+  duration_ms: 242.386192
+  type: 'test'
+  ...
+# Subtest: Clean Room LLM stage (Qwen): explains suspect pages; with llmScan 'all' it flags what the filters miss, quote-grounded
+ok 27 - Clean Room LLM stage (Qwen): explains suspect pages; with llmScan 'all' it flags what the filters miss, quote-grounded
+  ---
+  duration_ms: 118.862748
+  type: 'test'
+  ...
+# Subtest: P4: quarantine and lift; one reminder before a suspected cause expires; panel suggests a better-qualified agent
+ok 28 - P4: quarantine and lift; one reminder before a suspected cause expires; panel suggests a better-qualified agent
+  ---
+  duration_ms: 319.007902
+  type: 'test'
+  ...
+# Subtest: Setup check reports config and live Jira state in plain sentences
+ok 29 - Setup check reports config and live Jira state in plain sentences
+  ---
+  duration_ms: 7.054716
+  type: 'test'
+  ...
+# Subtest: hourly fan-out: one queued job per pair (and team shape), serialised per pair, same records as a direct recompute
+ok 30 - hourly fan-out: one queued job per pair (and team shape), serialised per pair, same records as a direct recompute
+  ---
+  duration_ms: 18.397741
+  type: 'test'
+  ...
+# Subtest: review fixes: assignment, AI-shape cap and confirm, frozen attribution, main-only reverts, env, identity, excusal withdrawal
+ok 31 - review fixes: assignment, AI-shape cap and confirm, frozen attribution, main-only reverts, env, identity, excusal withdrawal
+  ---
+  duration_ms: 459.393563
+  type: 'test'
+  ...
+# Subtest: open review items: edited comments are re-scanned, version-less page events aren't stuck, concurrent duplicates post once
+ok 32 - open review items: edited comments are re-scanned, version-less page events aren't stuck, concurrent duplicates post once
+  ---
+  duration_ms: 51.215205
+  type: 'test'
+  ...
+# Subtest: personal data reporting: reports stored accountIds, erases closed ones everywhere
+ok 33 - personal data reporting: reports stored accountIds, erases closed ones everywhere
+  ---
+  duration_ms: 6.850993
+  type: 'test'
+  ...
+# Subtest: operator setup registers agents and settings; the demo runner declares reads over its own link, without MCP
+ok 34 - operator setup registers agents and settings; the demo runner declares reads over its own link, without MCP
+  ---
+  duration_ms: 20.687404
+  type: 'test'
+  ...
+# Subtest: audit fixes: side-branch merges, reassignment, full-hash reverts, agent-made decisions, late PR events, re-poisoning, settings
+ok 35 - audit fixes: side-branch merges, reassignment, full-hash reverts, agent-made decisions, late PR events, re-poisoning, settings
+  ---
+  duration_ms: 293.750182
+  type: 'test'
+  ...
+# Subtest: audit fixes: self-merge needs a real Pipelines run, not a status anyone can post
+ok 36 - audit fixes: self-merge needs a real Pipelines run, not a status anyone can post
+  ---
+  duration_ms: 0.506261
+  type: 'test'
+  ...
+# Subtest: saved queries use the documented relationship identifiers and $id parameter
+ok 37 - saved queries use the documented relationship identifiers and $id parameter
+  ---
+  duration_ms: 0.954934
+  type: 'test'
+  ...
+# Subtest: incidentsFor follows pages and de-duplicates
+ok 38 - incidentsFor follows pages and de-duplicates
+  ---
+  duration_ms: 1.205852
+  type: 'test'
+  ...
+# Subtest: devChainFor counts distinct commits, PRs and deployments; OPTIONAL MATCH nulls are fine
+ok 39 - devChainFor counts distinct commits, PRs and deployments; OPTIONAL MATCH nulls are fine
+  ---
+  duration_ms: 0.399199
+  type: 'test'
+  ...
+# Subtest: errors arrive as HTTP 200 with customQuery null
+ok 40 - errors arrive as HTTP 200 with customQuery null
+  ---
+  duration_ms: 0.570645
+  type: 'test'
+  ...
+# LLM classification failed Qwen endpoint 429 rate_limit_exceeded
+# LLM classification failed FORTYTWO_API_KEY is not set (forge variables set --encrypt ...)
+# LLM review failed Qwen endpoint 401 invalid_api_key
+# Subtest: defaults: Lessel's AI is Qwen on Fortytwo, LLM scan on suspect pages
+ok 41 - defaults: Lessel's AI is Qwen on Fortytwo, LLM scan on suspect pages
+  ---
+  duration_ms: 0.814644
+  type: 'test'
+  ...
+# Subtest: classifier calls Qwen with a strict JSON schema and parses the class
+ok 42 - classifier calls Qwen with a strict JSON schema and parses the class
+  ---
+  duration_ms: 1.287364
+  type: 'test'
+  ...
+# Subtest: classifier falls back to refactor on errors, bad output or a missing key (never to another vendor)
+ok 43 - classifier falls back to refactor on errors, bad output or a missing key (never to another vendor)
+  ---
+  duration_ms: 1.274644
+  type: 'test'
+  ...
+# Subtest: injection review keeps only verbatim quotes
+ok 44 - injection review keeps only verbatim quotes
+  ---
+  duration_ms: 1.734784
+  type: 'test'
+  ...
+# Subtest: outcome: failed beats everything, pending inside window, clean after
+ok 45 - outcome: failed beats everything, pending inside window, clean after
+  ---
+  duration_ms: 0.999478
+  type: 'test'
+  ...
+# Subtest: suspected signals expire after the window plus the expiry
+ok 46 - suspected signals expire after the window plus the expiry
+  ---
+  duration_ms: 0.341693
+  type: 'test'
+  ...
+# Subtest: late confirmation allowed for 90 days
+ok 47 - late confirmation allowed for 90 days
+  ---
+  duration_ms: 0.185629
+  type: 'test'
+  ...
+# Subtest: incident causality
+ok 48 - incident causality
+  ---
+  duration_ms: 0.182983
+  type: 'test'
+  ...
+# Subtest: severity mapping
+ok 49 - severity mapping
+  ---
+  duration_ms: 0.140539
+  type: 'test'
+  ...
+# Subtest: probation is derived: clears after 3 clean merged after the confirmation
+ok 50 - probation is derived: clears after 3 clean merged after the confirmation
+  ---
+  duration_ms: 1.505273
+  type: 'test'
+  ...
+# Subtest: review hold while a suspected signal is open
+ok 51 - review hold while a suspected signal is open
+  ---
+  duration_ms: 0.169264
+  type: 'test'
+  ...
+# Subtest: L3 with green build may self-merge; without a PR it's if-green
+ok 52 - L3 with green build may self-merge; without a PR it's if-green
+  ---
+  duration_ms: 4.599169
+  type: 'test'
+  ...
+# Subtest: demo turn: confirmed INC-42 → earned L2, effective L1, 2 approvals
+ok 53 - demo turn: confirmed INC-42 → earned L2, effective L1, 2 approvals
+  ---
+  duration_ms: 1.319824
+  type: 'test'
+  ...
+# Subtest: blocked decisions never print 'Lundefined' (v1.1 bug)
+ok 54 - blocked decisions never print 'Lundefined' (v1.1 bug)
+  ---
+  duration_ms: 2.061709
+  type: 'test'
+  ...
+# Subtest: no history → L1, 2 approvals, honest sentence
+ok 55 - no history → L1, 2 approvals, honest sentence
+  ---
+  duration_ms: 0.405971
+  type: 'test'
+  ...
+# Subtest: L0 is blocked
+ok 56 - L0 is blocked
+  ---
+  duration_ms: 0.444019
+  type: 'test'
+  ...
+# Subtest: self-merge withheld at L3 for critical, review, warn and fallback shapes, with reasons
+ok 57 - self-merge withheld at L3 for critical, review, warn and fallback shapes, with reasons
+  ---
+  duration_ms: 0.835636
+  type: 'test'
+  ...
+# Subtest: approvals come from settings
+ok 58 - approvals come from settings
+  ---
+  duration_ms: 0.313235
+  type: 'test'
+  ...
+# Subtest: AI-chosen shapes are capped at L1 and at the agent's lowest level in that service
+ok 59 - AI-chosen shapes are capped at L1 and at the agent's lowest level in that service
+  ---
+  duration_ms: 0.448689
+  type: 'test'
+  ...
+# queue rejected concurrency keys; pushing without them
+# Subtest: enqueue drops concurrency keys after the queue rejects them, and keeps working
+ok 60 - enqueue drops concurrency keys after the queue rejects them, and keeps working
+  ---
+  duration_ms: 17.095061
+  type: 'test'
+  ...
+# Subtest: glob semantics
+ok 61 - glob semantics
+  ---
+  duration_ms: 1.213014
+  type: 'test'
+  ...
+# Subtest: service: longest pattern wins, critical first for multi-service PRs
+ok 62 - service: longest pattern wins, critical first for multi-service PRs
+  ---
+  duration_ms: 0.621121
+  type: 'test'
+  ...
+# Subtest: class: riskiest any-match class wins; unmatched files ignored
+ok 63 - class: riskiest any-match class wins; unmatched files ignored
+  ---
+  duration_ms: 0.591159
+  type: 'test'
+  ...
+# Subtest: class: only-classes need every file to match one of them
+ok 64 - class: only-classes need every file to match one of them
+  ---
+  duration_ms: 1.27699
+  type: 'test'
+  ...
+# Subtest: class: a test-only change inside src/domain is test-fix; code + tests is business-logic
+ok 65 - class: a test-only change inside src/domain is test-fix; code + tests is business-logic
+  ---
+  duration_ms: 0.165686
+  type: 'test'
+  ...
+# Subtest: riskier picks the earlier class in risk order
+ok 66 - riskier picks the earlier class in risk order
+  ---
+  duration_ms: 0.123657
+  type: 'test'
+  ...
+# Subtest: Jira key: branch first, then title, configured projects only
+ok 67 - Jira key: branch first, then title, configured projects only
+  ---
+  duration_ms: 0.39975
+  type: 'test'
+  ...
+# Subtest: revert detection
+ok 68 - revert detection
+  ---
+  duration_ms: 0.218303
+  type: 'test'
+  ...
+# Subtest: incomplete beta matches known values
+ok 69 - incomplete beta matches known values
+  ---
+  duration_ms: 2.473073
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 0/0
+ok 70 - lower bound and level for 0/0
+  ---
+  duration_ms: 1.787963
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 4/5
+ok 71 - lower bound and level for 4/5
+  ---
+  duration_ms: 1.173156
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 5/5
+ok 72 - lower bound and level for 5/5
+  ---
+  duration_ms: 0.891104
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 2/5
+ok 73 - lower bound and level for 2/5
+  ---
+  duration_ms: 1.25033
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 1/5
+ok 74 - lower bound and level for 1/5
+  ---
+  duration_ms: 0.527722
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 6/11
+ok 75 - lower bound and level for 6/11
+  ---
+  duration_ms: 0.861459
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 9/10
+ok 76 - lower bound and level for 9/10
+  ---
+  duration_ms: 0.174007
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 8/10
+ok 77 - lower bound and level for 8/10
+  ---
+  duration_ms: 0.36404
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 10/10
+ok 78 - lower bound and level for 10/10
+  ---
+  duration_ms: 0.417889
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 10/11
+ok 79 - lower bound and level for 10/11
+  ---
+  duration_ms: 0.540404
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 11/11
+ok 80 - lower bound and level for 11/11
+  ---
+  duration_ms: 0.153174
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 11/12
+ok 81 - lower bound and level for 11/12
+  ---
+  duration_ms: 0.116417
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 12/12
+ok 82 - lower bound and level for 12/12
+  ---
+  duration_ms: 0.11565
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 16/17
+ok 83 - lower bound and level for 16/17
+  ---
+  duration_ms: 0.106009
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 16/18
+ok 84 - lower bound and level for 16/18
+  ---
+  duration_ms: 0.17785
+  type: 'test'
+  ...
+# Subtest: lower bound and level for 19/21
+ok 85 - lower bound and level for 19/21
+  ---
+  duration_ms: 0.122351
+  type: 'test'
+  ...
+# Subtest: record ignores excused, pending and unscored outcomes
+ok 86 - record ignores excused, pending and unscored outcomes
+  ---
+  duration_ms: 0.253757
+  type: 'test'
+  ...
+# Subtest: empty record is L1 at the prior's lower bound
+ok 87 - empty record is L1 at the prior's lower bound
+  ---
+  duration_ms: 0.146878
+  type: 'test'
+  ...
+# Subtest: lowerBound rejects impossible counts
+ok 88 - lowerBound rejects impossible counts
+  ---
+  duration_ms: 0.534729
+  type: 'test'
+  ...
+# Subtest: viewer: one check per project per request, fails closed, redacts keys in text, keeps shas
+ok 89 - viewer: one check per project per request, fails closed, redacts keys in text, keeps shas
+  ---
+  duration_ms: 2.285157
+  type: 'test'
+  ...
+# Subtest: who decided, in words: no account id ever comes back
+ok 90 - who decided, in words: no account id ever comes back
+  ---
+  duration_ms: 0.409457
+  type: 'test'
+  ...
+# Subtest: Confluence admin check goes through the port
+ok 91 - Confluence admin check goes through the port
+  ---
+  duration_ms: 0.30007
+  type: 'test'
+  ...
+# Subtest: snapshot namespacing: keys get the prefix everywhere; repos, PRs and sources can't match live ones
+ok 92 - snapshot namespacing: keys get the prefix everywhere; repos, PRs and sources can't match live ones
+  ---
+  duration_ms: 0.712507
+  type: 'test'
+  ...
+# Subtest: board, evidence, history and panel: keys the viewer can't browse are redacted, people are words, times are UTC
+ok 93 - board, evidence, history and panel: keys the viewer can't browse are redacted, people are words, times are UTC
+  ---
+  duration_ms: 414.191039
+  type: 'test'
+  ...
+# Subtest: suspected countdown and possible bad input on the panel
+ok 94 - suspected countdown and possible bad input on the panel
+  ---
+  duration_ms: 39.872662
+  type: 'test'
+  ...
+# Subtest: settings: a rejected save surfaces its reason; removing an account is audited without its id
+ok 95 - settings: a rejected save surfaces its reason; removing an account is audited without its id
+  ---
+  duration_ms: 5.309299
+  type: 'test'
+  ...
+# Subtest: snapshot: export has no account ids; import is queued, namespaced, and imported items can be decided by admins
+ok 96 - snapshot: export has no account ids; import is queued, namespaced, and imported items can be decided by admins
+  ---
+  duration_ms: 247.178208
+  type: 'test'
+  ...
+# Subtest: links: admin-only Jira resolvers; Confluence pairing needs a Confluence admin
+ok 97 - links: admin-only Jira resolvers; Confluence pairing needs a Confluence admin
+  ---
+  duration_ms: 1.577105
+  type: 'test'
+  ...
+1..97
+# tests 97
+# suites 0
+# pass 97
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4981.134382
+
+# exit code: 0

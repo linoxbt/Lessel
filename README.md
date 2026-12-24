@@ -64,6 +64,10 @@ skills/route-work/        Rovo skill for the Dispatcher
 test/                     Unit tests + end-to-end demo test (test/demo.int.test.js)
 ```
 
+**Evidence:** [`docs/evidence/`](docs/evidence/README.md) holds the record of real runs: every test suite's output,
+all 80 CI runs, the 58 Jira work items the agents took, the 44 pull requests they opened (all approved by a person),
+the runner's deployments and logs, Forge usage alerts, and re-runnable live checks.
+
 ## Run the tests
 
 ```bash

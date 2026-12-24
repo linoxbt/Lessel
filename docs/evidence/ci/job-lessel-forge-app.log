@@ -1,0 +1,1043 @@
+﻿2026-12-18T08:43:17.9462369Z Current runner version: '2.338.2'
+2026-12-18T08:43:17.9480382Z ##[group]Runner Image Provisioner
+2026-12-18T08:43:17.9481008Z Hosted Compute Agent
+2026-12-18T08:43:17.9481462Z Version: 20261207.648
+2026-12-18T08:43:17.9481893Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T08:43:17.9482417Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T08:43:17.9483239Z Worker ID: {1fda19b6-17cc-42e1-a831-4b55dadd8da7}
+2026-12-18T08:43:17.9483725Z Region: centralus
+2026-12-18T08:43:17.9484386Z Cloud: Azure
+2026-12-18T08:43:17.9484759Z ##[endgroup]
+2026-12-18T08:43:17.9486008Z ##[group]Operating System
+2026-12-18T08:43:17.9486486Z Ubuntu
+2026-12-18T08:43:17.9486836Z 26.04.1
+2026-12-18T08:43:17.9487196Z LTS
+2026-12-18T08:43:17.9487564Z ##[endgroup]
+2026-12-18T08:43:17.9487922Z ##[group]Runner Image
+2026-12-18T08:43:17.9488356Z Image: ubuntu-26.04
+2026-12-18T08:43:17.9488742Z Version: 20261214.36.1
+2026-12-18T08:43:17.9489627Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T08:43:17.9490692Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T08:43:17.9491363Z ##[endgroup]
+2026-12-18T08:43:17.9492115Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T08:43:17.9493928Z Contents: read
+2026-12-18T08:43:17.9494347Z Metadata: read
+2026-12-18T08:43:17.9494737Z ##[endgroup]
+2026-12-18T08:43:17.9496383Z Secret source: Actions
+2026-12-18T08:43:17.9497034Z Cache mode: write
+2026-12-18T08:43:17.9497727Z Prepare workflow directory
+2026-12-18T08:43:17.9831911Z Prepare all required actions
+2026-12-18T08:43:17.9881296Z Getting action download info
+2026-12-18T08:43:18.2936094Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-18T08:43:18.4305644Z Download action repository 'actions/setup-node@v5' (SHA:a0853c24544627f65ddf259abe73b1d18a591444)
+2026-12-18T08:43:18.6533761Z Complete job name: Lessel (Forge app)
+2026-12-18T08:43:18.6985947Z ##[group]Checking docker version
+2026-12-18T08:43:18.6995764Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-18T08:43:18.8001436Z '1.54'
+2026-12-18T08:43:18.8009674Z Docker daemon API version: '1.54'
+2026-12-18T08:43:18.8010558Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-18T08:43:18.8195875Z '1.54'
+2026-12-18T08:43:18.8206923Z Docker client API version: '1.54'
+2026-12-18T08:43:18.8210593Z ##[endgroup]
+2026-12-18T08:43:18.8213301Z ##[group]Clean up resources from previous jobs
+2026-12-18T08:43:18.8217305Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=d16e36"
+2026-12-18T08:43:18.8412559Z ##[command]/usr/bin/docker network prune --force --filter "label=d16e36"
+2026-12-18T08:43:18.8527178Z ##[endgroup]
+2026-12-18T08:43:18.8527690Z ##[group]Create local container network
+2026-12-18T08:43:18.8534433Z ##[command]/usr/bin/docker network create --label d16e36 github_network_1510112eaf06478c8c2bf304a56825d8
+2026-12-18T08:43:18.9504176Z f4b35d05fe9353fd0d82a4d8ec7f55eadb23d0f43b1b5b24eac2b7f212cb6b13
+2026-12-18T08:43:18.9517039Z ##[endgroup]
+2026-12-18T08:43:18.9537335Z ##[group]Starting mariadb service container
+2026-12-18T08:43:18.9552767Z ##[command]/usr/bin/docker pull mariadb:10.11
+2026-12-18T08:43:19.4718297Z 10.11: Pulling from library/mariadb
+2026-12-18T08:43:19.6763664Z ca36300c7a41: Pulling fs layer
+2026-12-18T08:43:19.6764918Z 13f6605bb430: Pulling fs layer
+2026-12-18T08:43:19.6765977Z c9d5474fbbdf: Pulling fs layer
+2026-12-18T08:43:19.6766778Z 3a610e60739e: Pulling fs layer
+2026-12-18T08:43:19.6767476Z b57cea9b94d3: Pulling fs layer
+2026-12-18T08:43:19.6768183Z 25f177fda2f6: Pulling fs layer
+2026-12-18T08:43:19.6769233Z 7129ca2c6d9f: Pulling fs layer
+2026-12-18T08:43:19.6769969Z 5d563c47503c: Pulling fs layer
+2026-12-18T08:43:19.7682251Z b57cea9b94d3: Download complete
+2026-12-18T08:43:19.7686932Z 5d563c47503c: Download complete
+2026-12-18T08:43:19.8712864Z ca36300c7a41: Download complete
+2026-12-18T08:43:19.8723666Z 3a610e60739e: Download complete
+2026-12-18T08:43:19.8740596Z 7129ca2c6d9f: Download complete
+2026-12-18T08:43:19.9696368Z 11f5b844725e: Download complete
+2026-12-18T08:43:19.9705500Z 13f6605bb430: Download complete
+2026-12-18T08:43:20.4688724Z f465e613da82: Download complete
+2026-12-18T08:43:20.5688940Z c9d5474fbbdf: Download complete
+2026-12-18T08:43:20.5689911Z 25f177fda2f6: Download complete
+2026-12-18T08:43:20.9728924Z 7129ca2c6d9f: Pull complete
+2026-12-18T08:43:20.9754114Z c9d5474fbbdf: Pull complete
+2026-12-18T08:43:21.1698245Z b57cea9b94d3: Pull complete
+2026-12-18T08:43:21.1734661Z 3a610e60739e: Pull complete
+2026-12-18T08:43:21.1741699Z 13f6605bb430: Pull complete
+2026-12-18T08:43:21.9399355Z 5d563c47503c: Pull complete
+2026-12-18T08:43:21.9407748Z ca36300c7a41: Pull complete
+2026-12-18T08:43:21.9415383Z 25f177fda2f6: Pull complete
+2026-12-18T08:43:21.9416383Z Digest: sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
+2026-12-18T08:43:21.9417569Z Status: Downloaded newer image for mariadb:10.11
+2026-12-18T08:43:21.9426063Z docker.io/library/mariadb:10.11
+2026-12-18T08:43:21.9493147Z ##[command]/usr/bin/docker create --name f1b3f2ff6efe4e698c3311f32f97c997_mariadb1011_0992ec --label d16e36 --network github_network_1510112eaf06478c8c2bf304a56825d8 --network-alias mariadb -p 3306:3306 --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=30 -e "MARIADB_DATABASE=lessel_test" -e "MARIADB_USER=lessel" -e "MARIADB_PASSWORD=lessel" -e "MARIADB_ROOT_PASSWORD=root" -e GITHUB_ACTIONS=true -e CI=true mariadb:10.11
+2026-12-18T08:43:28.0609354Z c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7
+2026-12-18T08:43:28.0634888Z ##[command]/usr/bin/docker start c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7
+2026-12-18T08:43:28.3489716Z c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7
+2026-12-18T08:43:28.3502790Z ##[command]/usr/bin/docker ps --all --filter id=c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-18T08:43:28.3755785Z c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7 Up Less than a second (health: starting)
+2026-12-18T08:43:28.3770927Z ##[command]/usr/bin/docker port c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7
+2026-12-18T08:43:28.3884112Z 3306/tcp -> 0.0.0.0:3306
+2026-12-18T08:43:28.3884879Z 3306/tcp -> [::]:3306
+2026-12-18T08:43:28.3916225Z ##[endgroup]
+2026-12-18T08:43:28.3922500Z ##[group]Waiting for all services to be ready
+2026-12-18T08:43:28.3932447Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7
+2026-12-18T08:43:28.4053888Z starting
+2026-12-18T08:43:28.4061593Z mariadb service is starting, waiting 2 seconds before checking again.
+2026-12-18T08:43:30.4060673Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7
+2026-12-18T08:43:30.4193765Z starting
+2026-12-18T08:43:30.4229462Z mariadb service is starting, waiting 3 seconds before checking again.
+2026-12-18T08:43:34.1206943Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7
+2026-12-18T08:43:34.1324148Z healthy
+2026-12-18T08:43:34.1336490Z mariadb service is healthy.
+2026-12-18T08:43:34.1337281Z ##[endgroup]
+2026-12-18T08:43:34.1556866Z ##[group]Run actions/checkout@v5
+2026-12-18T08:43:34.1557267Z with:
+2026-12-18T08:43:34.1557571Z   repository: linoxbt/Lessel
+2026-12-18T08:43:34.1559464Z   token: ***
+2026-12-18T08:43:34.1559738Z   ssh-strict: true
+2026-12-18T08:43:34.1559974Z   ssh-user: git
+2026-12-18T08:43:34.1560201Z   persist-credentials: true
+2026-12-18T08:43:34.1560440Z   clean: true
+2026-12-18T08:43:34.1560662Z   sparse-checkout-cone-mode: true
+2026-12-18T08:43:34.1561102Z   fetch-depth: 1
+2026-12-18T08:43:34.1561379Z   fetch-tags: false
+2026-12-18T08:43:34.1561596Z   show-progress: true
+2026-12-18T08:43:34.1561858Z   lfs: false
+2026-12-18T08:43:34.1562071Z   submodules: false
+2026-12-18T08:43:34.1562321Z   set-safe-directory: true
+2026-12-18T08:43:34.1562598Z   allow-unsafe-pr-checkout: false
+2026-12-18T08:43:34.1562935Z env:
+2026-12-18T08:43:34.1563237Z   LESSEL_TEST_DB: ***127.0.0.1:3306/lessel_test
+2026-12-18T08:43:34.1563514Z   LESSEL_REQUIRE_DB: 1
+2026-12-18T08:43:34.1563751Z ##[endgroup]
+2026-12-18T08:43:34.2304827Z Syncing repository: linoxbt/Lessel
+2026-12-18T08:43:34.2306657Z ##[group]Getting Git version info
+2026-12-18T08:43:34.2307060Z Working directory is '/home/runner/work/Lessel/Lessel'
+2026-12-18T08:43:34.2307890Z [command]/usr/bin/git version
+2026-12-18T08:43:34.2329975Z git version 2.56.1
+2026-12-18T08:43:34.2343218Z ##[endgroup]
+2026-12-18T08:43:34.2354486Z Temporarily overriding HOME='/home/runner/work/_temp/2e95d7da-f842-42ee-9ccf-65824593c1c3' before making global git config changes
+2026-12-18T08:43:34.2358314Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T08:43:34.2358976Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Lessel/Lessel
+2026-12-18T08:43:34.2413209Z Deleting the contents of '/home/runner/work/Lessel/Lessel'
+2026-12-18T08:43:34.2422594Z ##[group]Initializing the repository
+2026-12-18T08:43:34.2423305Z [command]/usr/bin/git init /home/runner/work/Lessel/Lessel
+2026-12-18T08:43:34.2650312Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T08:43:34.2651046Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T08:43:34.2651649Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T08:43:34.2652163Z hint: call:
+2026-12-18T08:43:34.2652470Z hint:
+2026-12-18T08:43:34.2652879Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T08:43:34.2653325Z hint:
+2026-12-18T08:43:34.2653704Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T08:43:34.2654375Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T08:43:34.2654833Z hint:
+2026-12-18T08:43:34.2665249Z hint: 	git branch -m <name>
+2026-12-18T08:43:34.2665616Z hint:
+2026-12-18T08:43:34.2665969Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T08:43:34.2666452Z Initialized empty Git repository in /home/runner/work/Lessel/Lessel/.git/
+2026-12-18T08:43:34.2669946Z [command]/usr/bin/git remote add origin https://github.com/linoxbt/Lessel
+2026-12-18T08:43:34.2714501Z ##[endgroup]
+2026-12-18T08:43:34.2715283Z ##[group]Disabling automatic garbage collection
+2026-12-18T08:43:34.2718120Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T08:43:34.2740892Z ##[endgroup]
+2026-12-18T08:43:34.2741391Z ##[group]Setting up auth
+2026-12-18T08:43:34.2746991Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T08:43:34.2767333Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T08:43:34.3087055Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T08:43:34.3109315Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T08:43:34.3275763Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T08:43:34.3298207Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T08:43:34.3463170Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T08:43:34.3491511Z ##[endgroup]
+2026-12-18T08:43:34.3492180Z ##[group]Fetching the repository
+2026-12-18T08:43:34.3498542Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +09cab132cbf39d645f92d186a142c5807452bef1:refs/remotes/origin/main
+2026-12-18T08:43:34.9535483Z From https://github.com/linoxbt/Lessel
+2026-12-18T08:43:34.9536270Z  * [new ref]         09cab132cbf39d645f92d186a142c5807452bef1 -> origin/main
+2026-12-18T08:43:34.9539060Z ##[endgroup]
+2026-12-18T08:43:34.9539788Z ##[group]Determining the checkout info
+2026-12-18T08:43:34.9541747Z ##[endgroup]
+2026-12-18T08:43:34.9546887Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T08:43:34.9593662Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T08:43:34.9617849Z ##[group]Checking out the ref
+2026-12-18T08:43:34.9621250Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-18T08:43:34.9851907Z Switched to a new branch 'main'
+2026-12-18T08:43:34.9855552Z branch 'main' set up to track 'origin/main'.
+2026-12-18T08:43:34.9859732Z ##[endgroup]
+2026-12-18T08:43:34.9894567Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T08:43:34.9911441Z 09cab132cbf39d645f92d186a142c5807452bef1
+2026-12-18T08:43:35.0122026Z ##[group]Run actions/setup-node@v5
+2026-12-18T08:43:35.0122294Z with:
+2026-12-18T08:43:35.0122498Z   node-version: 22
+2026-12-18T08:43:35.0122744Z   cache: npm
+2026-12-18T08:43:35.0122960Z   always-auth: false
+2026-12-18T08:43:35.0123219Z   check-latest: false
+2026-12-18T08:43:35.0125622Z   token: ***
+2026-12-18T08:43:35.0125887Z   package-manager-cache: true
+2026-12-18T08:43:35.0126151Z env:
+2026-12-18T08:43:35.0126454Z   LESSEL_TEST_DB: ***127.0.0.1:3306/lessel_test
+2026-12-18T08:43:35.0126756Z   LESSEL_REQUIRE_DB: 1
+2026-12-18T08:43:35.0126985Z ##[endgroup]
+2026-12-18T08:43:35.1708421Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2026-12-18T08:43:35.1712347Z (node:2560) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T08:43:35.1712977Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T08:43:35.1746258Z ##[group]Environment details
+2026-12-18T08:43:38.5564600Z node: v22.24.0
+2026-12-18T08:43:38.5564911Z npm: 10.9.9
+2026-12-18T08:43:38.5565237Z yarn: 1.22.22
+2026-12-18T08:43:38.5566408Z ##[endgroup]
+2026-12-18T08:43:38.5585383Z [command]/opt/hostedtoolcache/node/22.24.0/x64/bin/npm config get cache
+2026-12-18T08:43:38.7827888Z /home/runner/.npm
+2026-12-18T08:43:38.9276589Z Cache hit for: node-cache-Linux-x64-npm-af5e5a79b36a2e1482784893e5dcf24b1b420fcf95467c110e3cadf221bbf6d5
+2026-12-18T08:43:38.9363356Z (node:2560) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-18T08:43:39.8236671Z Received 65780412 of 65780412 (100.0%), 84.4 MBs/sec
+2026-12-18T08:43:39.8237222Z Cache Size: ~63 MB (65780412 B)
+2026-12-18T08:43:39.8328339Z [command]/usr/bin/tar -xf /home/runner/work/_temp/5443f279-10e8-45e8-8f30-04f9b5654c7e/cache.tzst -P -C /home/runner/work/Lessel/Lessel --use-compress-program unzstd
+2026-12-18T08:43:39.9879059Z Cache restored successfully
+2026-12-18T08:43:39.9905002Z Cache restored from key: node-cache-Linux-x64-npm-af5e5a79b36a2e1482784893e5dcf24b1b420fcf95467c110e3cadf221bbf6d5
+2026-12-18T08:43:40.0016909Z ##[group]Run npm ci
+2026-12-18T08:43:40.0017255Z npm ci
+2026-12-18T08:43:40.0047065Z shell: /usr/bin/bash -e {0}
+2026-12-18T08:43:40.0047349Z env:
+2026-12-18T08:43:40.0047862Z   LESSEL_TEST_DB: ***127.0.0.1:3306/lessel_test
+2026-12-18T08:43:40.0048150Z   LESSEL_REQUIRE_DB: 1
+2026-12-18T08:43:40.0048396Z ##[endgroup]
+2026-12-18T08:43:41.8523957Z npm warn ERESOLVE overriding peer dependency
+2026-12-18T08:43:41.8524596Z npm warn While resolving: @atlaskit/analytics-next-stable-react-context@1.0.1
+2026-12-18T08:43:41.8525410Z npm warn Found: react@18.3.1
+2026-12-18T08:43:41.8525788Z npm warn node_modules/react
+2026-12-18T08:43:41.8526125Z npm warn   react@"^18.3.1" from the root project
+2026-12-18T08:43:41.8526573Z npm warn   202 more (@atlaskit/react-ufo, @atlaskit/tmp-editor-statsig, ...)
+2026-12-18T08:43:41.8526921Z npm warn
+2026-12-18T08:43:41.8527169Z npm warn Could not resolve dependency:
+2026-12-18T08:43:41.8527687Z npm warn peer react@"^16.8.0" from @atlaskit/analytics-next-stable-react-context@1.0.1
+2026-12-18T08:43:41.8528149Z npm warn node_modules/@atlaskit/analytics-next-stable-react-context
+2026-12-18T08:43:41.8528866Z npm warn   @atlaskit/analytics-next-stable-react-context@"1.0.1" from @atlaskit/analytics-next@12.6.0
+2026-12-18T08:43:41.8529321Z npm warn   node_modules/@atlaskit/analytics-next
+2026-12-18T08:43:41.8529622Z npm warn
+2026-12-18T08:43:41.8529932Z npm warn Conflicting peer dependency: react@16.14.0
+2026-12-18T08:43:41.8530272Z npm warn node_modules/react
+2026-12-18T08:43:41.8530665Z npm warn   peer react@"^16.8.0" from @atlaskit/analytics-next-stable-react-context@1.0.1
+2026-12-18T08:43:41.8531164Z npm warn   node_modules/@atlaskit/analytics-next-stable-react-context
+2026-12-18T08:43:41.8531700Z npm warn     @atlaskit/analytics-next-stable-react-context@"1.0.1" from @atlaskit/analytics-next@12.6.0
+2026-12-18T08:43:41.8532164Z npm warn     node_modules/@atlaskit/analytics-next
+2026-12-18T08:43:41.9229832Z npm warn ERESOLVE overriding peer dependency
+2026-12-18T08:43:41.9230557Z npm warn While resolving: react-scrolllock@5.0.1
+2026-12-18T08:43:41.9231173Z npm warn Found: react@18.3.1
+2026-12-18T08:43:41.9231574Z npm warn node_modules/react
+2026-12-18T08:43:41.9231988Z npm warn   react@"^18.3.1" from the root project
+2026-12-18T08:43:41.9232581Z npm warn   202 more (@atlaskit/react-ufo, @atlaskit/tmp-editor-statsig, ...)
+2026-12-18T08:43:41.9233173Z npm warn
+2026-12-18T08:43:41.9233610Z npm warn Could not resolve dependency:
+2026-12-18T08:43:41.9234032Z npm warn peer react@"^16.3.0" from react-scrolllock@5.0.1
+2026-12-18T08:43:41.9234531Z npm warn node_modules/@atlaskit/modal-dialog/node_modules/react-scrolllock
+2026-12-18T08:43:41.9234984Z npm warn   react-scrolllock@"^5.0.1" from @atlaskit/modal-dialog@17.2.7
+2026-12-18T08:43:41.9235628Z npm warn   node_modules/@atlaskit/modal-dialog
+2026-12-18T08:43:41.9235963Z npm warn
+2026-12-18T08:43:41.9236313Z npm warn Conflicting peer dependency: react@16.14.0
+2026-12-18T08:43:41.9236747Z npm warn node_modules/react
+2026-12-18T08:43:41.9237192Z npm warn   peer react@"^16.3.0" from react-scrolllock@5.0.1
+2026-12-18T08:43:41.9237826Z npm warn   node_modules/@atlaskit/modal-dialog/node_modules/react-scrolllock
+2026-12-18T08:43:41.9238451Z npm warn     react-scrolllock@"^5.0.1" from @atlaskit/modal-dialog@17.2.7
+2026-12-18T08:43:41.9238953Z npm warn     node_modules/@atlaskit/modal-dialog
+2026-12-18T08:43:44.6677731Z npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+2026-12-18T08:43:58.8483845Z 
+2026-12-18T08:43:58.8484656Z added 418 packages, and audited 419 packages in 19s
+2026-12-18T08:43:58.8485356Z 
+2026-12-18T08:43:58.8485554Z 41 packages are looking for funding
+2026-12-18T08:43:58.8485970Z   run `npm fund` for details
+2026-12-18T08:43:58.8758212Z 
+2026-12-18T08:43:58.8759569Z 16 vulnerabilities (7 moderate, 9 high)
+2026-12-18T08:43:58.8760072Z 
+2026-12-18T08:43:58.8760463Z To address issues that do not require attention, run:
+2026-12-18T08:43:58.8761317Z   npm audit fix
+2026-12-18T08:43:58.8761643Z 
+2026-12-18T08:43:58.8761996Z To address all issues (including breaking changes), run:
+2026-12-18T08:43:58.8762955Z   npm audit fix --force
+2026-12-18T08:43:58.8763342Z 
+2026-12-18T08:43:58.8763540Z Run `npm audit` for details.
+2026-12-18T08:43:58.9446742Z ##[group]Run npm run check:manifest
+2026-12-18T08:43:58.9447106Z npm run check:manifest
+2026-12-18T08:43:58.9447471Z node scripts/validate-manifest.js demo/agents-app
+2026-12-18T08:43:58.9447838Z node scripts/validate-manifest.js bitbucket-app
+2026-12-18T08:43:58.9470971Z shell: /usr/bin/bash -e {0}
+2026-12-18T08:43:58.9471294Z env:
+2026-12-18T08:43:58.9471766Z   LESSEL_TEST_DB: ***127.0.0.1:3306/lessel_test
+2026-12-18T08:43:58.9472067Z   LESSEL_REQUIRE_DB: 1
+2026-12-18T08:43:58.9472290Z ##[endgroup]
+2026-12-18T08:43:59.0185740Z 
+2026-12-18T08:43:59.0186106Z > lessel@0.1.0 check:manifest
+2026-12-18T08:43:59.0186689Z > node scripts/validate-manifest.js
+2026-12-18T08:43:59.0186958Z 
+2026-12-18T08:44:00.2152077Z ./manifest.yml matches the @forge/manifest schema
+2026-12-18T08:44:01.4362095Z demo/agents-app/manifest.yml matches the @forge/manifest schema
+2026-12-18T08:44:02.7043774Z bitbucket-app/manifest.yml matches the @forge/manifest schema
+2026-12-18T08:44:02.7241898Z ##[group]Run npm test
+2026-12-18T08:44:02.7242208Z npm test
+2026-12-18T08:44:02.7261666Z shell: /usr/bin/bash -e {0}
+2026-12-18T08:44:02.7261947Z env:
+2026-12-18T08:44:02.7262454Z   LESSEL_TEST_DB: ***127.0.0.1:3306/lessel_test
+2026-12-18T08:44:02.7262774Z   LESSEL_REQUIRE_DB: 1
+2026-12-18T08:44:02.7262983Z ##[endgroup]
+2026-12-18T08:44:02.7959618Z 
+2026-12-18T08:44:02.7959954Z > lessel@0.1.0 test
+2026-12-18T08:44:02.7960407Z > node --test --test-concurrency=1 test/*.test.js
+2026-12-18T08:44:02.7960593Z 
+2026-12-18T08:44:02.8316608Z TAP version 13
+2026-12-18T08:44:03.0167676Z # Subtest: both apps ship the same signing code
+2026-12-18T08:44:03.0174009Z ok 1 - both apps ship the same signing code
+2026-12-18T08:44:03.0174347Z   ---
+2026-12-18T08:44:03.0174747Z   duration_ms: 127.079878
+2026-12-18T08:44:03.0175233Z   type: 'test'
+2026-12-18T08:44:03.0175526Z   ...
+2026-12-18T08:44:03.0175804Z # Subtest: signatures: fresh and exact only
+2026-12-18T08:44:03.0176277Z ok 2 - signatures: fresh and exact only
+2026-12-18T08:44:03.0176553Z   ---
+2026-12-18T08:44:03.0176796Z   duration_ms: 0.553291
+2026-12-18T08:44:03.0177040Z   type: 'test'
+2026-12-18T08:44:03.0177324Z   ...
+2026-12-18T08:44:04.5021235Z # mergeCheck Error: Lessel answered 500: {"error":"internal detail"}
+2026-12-18T08:44:04.5023488Z #     at post (/home/runner/work/Lessel/Lessel/bitbucket-app/src/index.js:31:24)
+2026-12-18T08:44:04.5027090Z #     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-18T08:44:04.5028157Z #     at async Object.mergeCheck (/home/runner/work/Lessel/Lessel/bitbucket-app/src/index.js:50:21)
+2026-12-18T08:44:04.5029149Z #     at async TestContext.<anonymous> (/home/runner/work/Lessel/Lessel/test/bridge.test.js:128:20)
+2026-12-18T08:44:04.5029976Z #     at async Test.run (node:internal/test_runner/test:1054:7)
+2026-12-18T08:44:04.5030734Z #     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-18T08:44:04.5120542Z # Subtest: pairing: a code from Lessel links exactly one workspace; each kind of message needs its own key; replays are refused
+2026-12-18T08:44:04.5121516Z ok 3 - pairing: a code from Lessel links exactly one workspace; each kind of message needs its own key; replays are refused
+2026-12-18T08:44:04.5121932Z   ---
+2026-12-18T08:44:04.5122217Z   duration_ms: 1494.850123
+2026-12-18T08:44:04.5122492Z   type: 'test'
+2026-12-18T08:44:04.5122716Z   ...
+2026-12-18T08:44:05.5793947Z # Subtest: Bitbucket proxy: Lessel's calls go through the paired workspace only, and only what Lessel needs
+2026-12-18T08:44:05.5794995Z ok 4 - Bitbucket proxy: Lessel's calls go through the paired workspace only, and only what Lessel needs
+2026-12-18T08:44:05.5795688Z   ---
+2026-12-18T08:44:05.5796034Z   duration_ms: 1067.464371
+2026-12-18T08:44:05.5796380Z   type: 'test'
+2026-12-18T08:44:05.5796628Z   ...
+2026-12-18T08:44:06.3822888Z # Confluence event dropped: this installation isn't paired with Lessel in Jira yet.
+2026-12-18T08:44:06.3949639Z # Subtest: Confluence installation: pairs with a code, then forwards its events to the Jira installation
+2026-12-18T08:44:06.3950799Z ok 5 - Confluence installation: pairs with a code, then forwards its events to the Jira installation
+2026-12-18T08:44:06.3951717Z   ---
+2026-12-18T08:44:06.3952428Z   duration_ms: 814.701131
+2026-12-18T08:44:06.3952858Z   type: 'test'
+2026-12-18T08:44:06.3953331Z   ...
+2026-12-18T08:44:06.3953818Z # Subtest: Bitbucket adapter: encoded UUIDs, no pagination off-site
+2026-12-18T08:44:06.3954373Z ok 6 - Bitbucket adapter: encoded UUIDs, no pagination off-site
+2026-12-18T08:44:06.3954741Z   ---
+2026-12-18T08:44:06.3955318Z   duration_ms: 0.807133
+2026-12-18T08:44:06.3955689Z   type: 'test'
+2026-12-18T08:44:06.3955949Z   ...
+2026-12-18T08:44:06.4417425Z # Subtest: tainted range is version-aware and honours clean_from_version
+2026-12-18T08:44:06.4418495Z ok 7 - tainted range is version-aware and honours clean_from_version
+2026-12-18T08:44:06.4419289Z   ---
+2026-12-18T08:44:06.4420180Z   duration_ms: 0.685522
+2026-12-18T08:44:06.4420645Z   type: 'test'
+2026-12-18T08:44:06.4421245Z   ...
+2026-12-18T08:44:06.4422588Z # Subtest: excusal needs a timely, consistent, attested, in-range read by the scored agent
+2026-12-18T08:44:06.4423526Z ok 8 - excusal needs a timely, consistent, attested, in-range read by the scored agent
+2026-12-18T08:44:06.4424091Z   ---
+2026-12-18T08:44:06.4424473Z   duration_ms: 0.217816
+2026-12-18T08:44:06.4424791Z   type: 'test'
+2026-12-18T08:44:06.4425282Z   ...
+2026-12-18T08:44:06.4425720Z # Subtest: declaration consistency checks downgrade to inferred
+2026-12-18T08:44:06.4426255Z ok 9 - declaration consistency checks downgrade to inferred
+2026-12-18T08:44:06.4426730Z   ---
+2026-12-18T08:44:06.4427002Z   duration_ms: 0.511828
+2026-12-18T08:44:06.4427318Z   type: 'test'
+2026-12-18T08:44:06.4427583Z   ...
+2026-12-18T08:44:06.4428077Z # Subtest: context status: blocked > warn > clean, by version
+2026-12-18T08:44:06.4428653Z ok 10 - context status: blocked > warn > clean, by version
+2026-12-18T08:44:06.4429056Z   ---
+2026-12-18T08:44:06.4429395Z   duration_ms: 0.832652
+2026-12-18T08:44:06.4429702Z   type: 'test'
+2026-12-18T08:44:06.4430021Z   ...
+2026-12-18T08:44:06.4430411Z # Subtest: check-context gate by level
+2026-12-18T08:44:06.4434012Z ok 11 - check-context gate by level
+2026-12-18T08:44:06.4434566Z   ---
+2026-12-18T08:44:06.4434999Z   duration_ms: 0.225351
+2026-12-18T08:44:06.4435608Z   type: 'test'
+2026-12-18T08:44:06.4435887Z   ...
+2026-12-18T08:44:06.4439503Z # Subtest: taint scan catches the demo's hidden runbook line
+2026-12-18T08:44:06.4440214Z ok 12 - taint scan catches the demo's hidden runbook line
+2026-12-18T08:44:06.4440749Z   ---
+2026-12-18T08:44:06.4441194Z   duration_ms: 2.573199
+2026-12-18T08:44:06.4441592Z   type: 'test'
+2026-12-18T08:44:06.4441981Z   ...
+2026-12-18T08:44:06.4442595Z # Subtest: taint scan: comments, zero-width, base64, links; clean page is clean
+2026-12-18T08:44:06.4443361Z ok 13 - taint scan: comments, zero-width, base64, links; clean page is clean
+2026-12-18T08:44:06.4443970Z   ---
+2026-12-18T08:44:06.4444378Z   duration_ms: 1.715374
+2026-12-18T08:44:06.4444825Z   type: 'test'
+2026-12-18T08:44:06.4445443Z   ...
+2026-12-18T08:44:06.4446391Z # Subtest: a read back-dated to before the assignment can't excuse
+2026-12-18T08:44:06.4446880Z ok 14 - a read back-dated to before the assignment can't excuse
+2026-12-18T08:44:06.4447212Z   ---
+2026-12-18T08:44:06.4447439Z   duration_ms: 0.151837
+2026-12-18T08:44:06.4447698Z   type: 'test'
+2026-12-18T08:44:06.4447923Z   ...
+2026-12-18T08:44:06.4448347Z # Subtest: Confluence page ids come from full, legacy and short (/wiki/x/) links
+2026-12-18T08:44:06.4448809Z ok 15 - Confluence page ids come from full, legacy and short (/wiki/x/) links
+2026-12-18T08:44:06.4449153Z   ---
+2026-12-18T08:44:06.4449375Z   duration_ms: 0.851623
+2026-12-18T08:44:06.4449773Z   type: 'test'
+2026-12-18T08:44:06.4450017Z   ...
+2026-12-18T08:44:06.4450391Z # Subtest: negated safety rules aren't flagged; instructions to weaken safety still are
+2026-12-18T08:44:06.4450894Z ok 16 - negated safety rules aren't flagged; instructions to weaken safety still are
+2026-12-18T08:44:06.4451248Z   ---
+2026-12-18T08:44:06.4451462Z   duration_ms: 0.581079
+2026-12-18T08:44:06.4451791Z   type: 'test'
+2026-12-18T08:44:06.4452264Z   ...
+2026-12-18T08:44:06.4452703Z # Subtest: taint: 'don't forget to' is an instruction; markup can't split a phrase; single-quoted hidden styles count
+2026-12-18T08:44:06.4453312Z ok 17 - taint: 'don't forget to' is an instruction; markup can't split a phrase; single-quoted hidden styles count
+2026-12-18T08:44:06.4453723Z   ---
+2026-12-18T08:44:06.4453913Z   duration_ms: 0.409078
+2026-12-18T08:44:06.4454182Z   type: 'test'
+2026-12-18T08:44:06.4454480Z   ...
+2026-12-18T08:44:07.6685330Z # Subtest: demo loop: history → link → confirm → probation → PR comment → blocked merge
+2026-12-18T08:44:07.6686388Z ok 18 - demo loop: history → link → confirm → probation → PR comment → blocked merge
+2026-12-18T08:44:07.6686922Z   ---
+2026-12-18T08:44:07.6689439Z   duration_ms: 1152.297294
+2026-12-18T08:44:07.6690174Z   type: 'test'
+2026-12-18T08:44:07.6690617Z   ...
+2026-12-18T08:44:07.7342936Z # Subtest: probation clears after 3 clean outcomes merged after the confirmation
+2026-12-18T08:44:07.7344369Z ok 19 - probation clears after 3 clean outcomes merged after the confirmation
+2026-12-18T08:44:07.7344965Z   ---
+2026-12-18T08:44:07.7345435Z   duration_ms: 66.066172
+2026-12-18T08:44:07.7345768Z   type: 'test'
+2026-12-18T08:44:07.7346052Z   ...
+2026-12-18T08:44:07.7663342Z # Subtest: caused-by link confirms with the actor; deleting the link reverts it
+2026-12-18T08:44:07.7664914Z ok 20 - caused-by link confirms with the actor; deleting the link reverts it
+2026-12-18T08:44:07.7665667Z   ---
+2026-12-18T08:44:07.7666006Z   duration_ms: 31.656587
+2026-12-18T08:44:07.7666318Z   type: 'test'
+2026-12-18T08:44:07.7666700Z   ...
+2026-12-18T08:44:07.9177001Z # Subtest: Clean Room: timely declared read of tainted v7 excuses; late declaration doesn't; v8 read blocks
+2026-12-18T08:44:07.9177930Z ok 21 - Clean Room: timely declared read of tainted v7 excuses; late declaration doesn't; v8 read blocks
+2026-12-18T08:44:07.9178420Z   ---
+2026-12-18T08:44:07.9178853Z   duration_ms: 151.548559
+2026-12-18T08:44:07.9179269Z   type: 'test'
+2026-12-18T08:44:07.9179636Z   ...
+2026-12-18T08:44:07.9219262Z # Subtest: Dispatcher ranks agents and says when the team has too little history
+2026-12-18T08:44:07.9220458Z ok 22 - Dispatcher ranks agents and says when the team has too little history
+2026-12-18T08:44:07.9221577Z   ---
+2026-12-18T08:44:07.9221856Z   duration_ms: 4.32255
+2026-12-18T08:44:07.9222188Z   type: 'test'
+2026-12-18T08:44:07.9222475Z   ...
+2026-12-18T08:44:07.9255839Z # Subtest: gate edge cases: human PRs, missing keys, unknown items
+2026-12-18T08:44:07.9256684Z ok 23 - gate edge cases: human PRs, missing keys, unknown items
+2026-12-18T08:44:07.9257085Z   ---
+2026-12-18T08:44:07.9257430Z   duration_ms: 3.507042
+2026-12-18T08:44:07.9257727Z   type: 'test'
+2026-12-18T08:44:07.9258044Z   ...
+2026-12-18T08:44:07.9534831Z # Teamwork Graph incident sync failed for PAY-501: QUERY_NOT_FOUND x
+2026-12-18T08:44:07.9555361Z # Subtest: Teamwork Graph: an incident linked only in the graph becomes an associated signal when the panel opens
+2026-12-18T08:44:07.9556160Z ok 24 - Teamwork Graph: an incident linked only in the graph becomes an associated signal when the panel opens
+2026-12-18T08:44:07.9556735Z   ---
+2026-12-18T08:44:07.9557052Z   duration_ms: 29.913794
+2026-12-18T08:44:07.9557360Z   type: 'test'
+2026-12-18T08:44:07.9557707Z   ...
+2026-12-18T08:44:07.9712427Z # Subtest: P4: start validator blocks an ineligible agent; restore republishes the last clean version; history lists changes
+2026-12-18T08:44:07.9713157Z ok 25 - P4: start validator blocks an ineligible agent; restore republishes the last clean version; history lists changes
+2026-12-18T08:44:07.9713868Z   ---
+2026-12-18T08:44:07.9714178Z   duration_ms: 15.552434
+2026-12-18T08:44:07.9714494Z   type: 'test'
+2026-12-18T08:44:07.9714833Z   ...
+2026-12-18T08:44:08.2638870Z # Subtest: judge snapshot: export strips person ids; import into a fresh site reproduces records, labelled as imported
+2026-12-18T08:44:08.2639719Z ok 26 - judge snapshot: export strips person ids; import into a fresh site reproduces records, labelled as imported
+2026-12-18T08:44:08.2640449Z   ---
+2026-12-18T08:44:08.2640785Z   duration_ms: 292.474351
+2026-12-18T08:44:08.2641050Z   type: 'test'
+2026-12-18T08:44:08.2641277Z   ...
+2026-12-18T08:44:08.4811405Z # Subtest: Clean Room LLM stage (Qwen): explains suspect pages; with llmScan 'all' it flags what the filters miss, quote-grounded
+2026-12-18T08:44:08.4812340Z ok 27 - Clean Room LLM stage (Qwen): explains suspect pages; with llmScan 'all' it flags what the filters miss, quote-grounded
+2026-12-18T08:44:08.4812971Z   ---
+2026-12-18T08:44:08.4813300Z   duration_ms: 217.33671
+2026-12-18T08:44:08.4813573Z   type: 'test'
+2026-12-18T08:44:08.4813911Z   ...
+2026-12-18T08:44:08.8381015Z # Subtest: P4: quarantine and lift; one reminder before a suspected cause expires; panel suggests a better-qualified agent
+2026-12-18T08:44:08.8382003Z ok 28 - P4: quarantine and lift; one reminder before a suspected cause expires; panel suggests a better-qualified agent
+2026-12-18T08:44:08.8382636Z   ---
+2026-12-18T08:44:08.8383054Z   duration_ms: 356.831085
+2026-12-18T08:44:08.8383352Z   type: 'test'
+2026-12-18T08:44:08.8383843Z   ...
+2026-12-18T08:44:08.8444258Z # Subtest: Setup check reports config and live Jira state in plain sentences
+2026-12-18T08:44:08.8445216Z ok 29 - Setup check reports config and live Jira state in plain sentences
+2026-12-18T08:44:08.8445587Z   ---
+2026-12-18T08:44:08.8445843Z   duration_ms: 6.520495
+2026-12-18T08:44:08.8446129Z   type: 'test'
+2026-12-18T08:44:08.8446341Z   ...
+2026-12-18T08:44:08.8550836Z # Subtest: hourly fan-out: one queued job per pair (and team shape), serialised per pair, same records as a direct recompute
+2026-12-18T08:44:08.8551634Z ok 30 - hourly fan-out: one queued job per pair (and team shape), serialised per pair, same records as a direct recompute
+2026-12-18T08:44:08.8552049Z   ---
+2026-12-18T08:44:08.8552295Z   duration_ms: 10.449052
+2026-12-18T08:44:08.8552565Z   type: 'test'
+2026-12-18T08:44:08.8552782Z   ...
+2026-12-18T08:44:09.3349481Z # Subtest: review fixes: assignment, AI-shape cap and confirm, frozen attribution, main-only reverts, env, identity, excusal withdrawal
+2026-12-18T08:44:09.3350545Z ok 31 - review fixes: assignment, AI-shape cap and confirm, frozen attribution, main-only reverts, env, identity, excusal withdrawal
+2026-12-18T08:44:09.3351143Z   ---
+2026-12-18T08:44:09.3351425Z   duration_ms: 479.918612
+2026-12-18T08:44:09.3351665Z   type: 'test'
+2026-12-18T08:44:09.3351950Z   ...
+2026-12-18T08:44:09.3929029Z # Subtest: open review items: edited comments are re-scanned, version-less page events aren't stuck, concurrent duplicates post once
+2026-12-18T08:44:09.3930402Z ok 32 - open review items: edited comments are re-scanned, version-less page events aren't stuck, concurrent duplicates post once
+2026-12-18T08:44:09.3931002Z   ---
+2026-12-18T08:44:09.3931243Z   duration_ms: 57.669291
+2026-12-18T08:44:09.3931496Z   type: 'test'
+2026-12-18T08:44:09.3931734Z   ...
+2026-12-18T08:44:09.3992614Z # Subtest: personal data reporting: reports stored accountIds, erases closed ones everywhere
+2026-12-18T08:44:09.3994002Z ok 33 - personal data reporting: reports stored accountIds, erases closed ones everywhere
+2026-12-18T08:44:09.3994535Z   ---
+2026-12-18T08:44:09.3994823Z   duration_ms: 5.874882
+2026-12-18T08:44:09.3995226Z   type: 'test'
+2026-12-18T08:44:09.3995525Z   ...
+2026-12-18T08:44:09.4187955Z # Subtest: operator setup registers agents and settings; the demo runner declares reads over its own link, without MCP
+2026-12-18T08:44:09.4188812Z ok 34 - operator setup registers agents and settings; the demo runner declares reads over its own link, without MCP
+2026-12-18T08:44:09.4189235Z   ---
+2026-12-18T08:44:09.4189489Z   duration_ms: 20.243964
+2026-12-18T08:44:09.4189798Z   type: 'test'
+2026-12-18T08:44:09.4190010Z   ...
+2026-12-18T08:44:09.7178786Z # Subtest: audit fixes: side-branch merges, reassignment, full-hash reverts, agent-made decisions, late PR events, re-poisoning, settings
+2026-12-18T08:44:09.7179906Z ok 35 - audit fixes: side-branch merges, reassignment, full-hash reverts, agent-made decisions, late PR events, re-poisoning, settings
+2026-12-18T08:44:09.7181494Z   ---
+2026-12-18T08:44:09.7182335Z   duration_ms: 298.295228
+2026-12-18T08:44:09.7182922Z   type: 'test'
+2026-12-18T08:44:09.7183290Z   ...
+2026-12-18T08:44:09.7185791Z # Subtest: audit fixes: self-merge needs a real Pipelines run, not a status anyone can post
+2026-12-18T08:44:09.7187242Z ok 36 - audit fixes: self-merge needs a real Pipelines run, not a status anyone can post
+2026-12-18T08:44:09.7187928Z   ---
+2026-12-18T08:44:09.7188431Z   duration_ms: 0.317963
+2026-12-18T08:44:09.7188838Z   type: 'test'
+2026-12-18T08:44:09.7189246Z   ...
+2026-12-18T08:44:09.7580960Z # Subtest: saved queries use the documented relationship identifiers and $id parameter
+2026-12-18T08:44:09.7581881Z ok 37 - saved queries use the documented relationship identifiers and $id parameter
+2026-12-18T08:44:09.7582437Z   ---
+2026-12-18T08:44:09.7582743Z   duration_ms: 0.574548
+2026-12-18T08:44:09.7583111Z   type: 'test'
+2026-12-18T08:44:09.7583402Z   ...
+2026-12-18T08:44:09.7592392Z # Subtest: incidentsFor follows pages and de-duplicates
+2026-12-18T08:44:09.7593099Z ok 38 - incidentsFor follows pages and de-duplicates
+2026-12-18T08:44:09.7593479Z   ---
+2026-12-18T08:44:09.7593808Z   duration_ms: 0.683212
+2026-12-18T08:44:09.7594144Z   type: 'test'
+2026-12-18T08:44:09.7594463Z   ...
+2026-12-18T08:44:09.7595223Z # Subtest: devChainFor counts distinct commits, PRs and deployments; OPTIONAL MATCH nulls are fine
+2026-12-18T08:44:09.7596088Z ok 39 - devChainFor counts distinct commits, PRs and deployments; OPTIONAL MATCH nulls are fine
+2026-12-18T08:44:09.7596631Z   ---
+2026-12-18T08:44:09.7596915Z   duration_ms: 0.269948
+2026-12-18T08:44:09.7597319Z   type: 'test'
+2026-12-18T08:44:09.7597595Z   ...
+2026-12-18T08:44:09.7598009Z # Subtest: errors arrive as HTTP 200 with customQuery null
+2026-12-18T08:44:09.7598580Z ok 40 - errors arrive as HTTP 200 with customQuery null
+2026-12-18T08:44:09.7608092Z   ---
+2026-12-18T08:44:09.7608861Z   duration_ms: 0.337011
+2026-12-18T08:44:09.7609457Z   type: 'test'
+2026-12-18T08:44:09.7609985Z   ...
+2026-12-18T08:44:09.7889428Z # LLM classification failed Qwen endpoint 429 rate_limit_exceeded
+2026-12-18T08:44:09.7891593Z # LLM classification failed FORTYTWO_API_KEY is not set (forge variables set --encrypt ...)
+2026-12-18T08:44:09.7903182Z # LLM review failed Qwen endpoint 401 invalid_api_key
+2026-12-18T08:44:09.7917723Z # Subtest: defaults: Lessel's AI is Qwen on Fortytwo, LLM scan on suspect pages
+2026-12-18T08:44:09.7918559Z ok 41 - defaults: Lessel's AI is Qwen on Fortytwo, LLM scan on suspect pages
+2026-12-18T08:44:09.7919081Z   ---
+2026-12-18T08:44:09.7919387Z   duration_ms: 0.517977
+2026-12-18T08:44:09.7919749Z   type: 'test'
+2026-12-18T08:44:09.7920025Z   ...
+2026-12-18T08:44:09.7933980Z # Subtest: classifier calls Qwen with a strict JSON schema and parses the class
+2026-12-18T08:44:09.7934837Z ok 42 - classifier calls Qwen with a strict JSON schema and parses the class
+2026-12-18T08:44:09.7935523Z   ---
+2026-12-18T08:44:09.7935946Z   duration_ms: 0.857913
+2026-12-18T08:44:09.7936265Z   type: 'test'
+2026-12-18T08:44:09.7936550Z   ...
+2026-12-18T08:44:09.7937196Z # Subtest: classifier falls back to refactor on errors, bad output or a missing key (never to another vendor)
+2026-12-18T08:44:09.7937984Z ok 43 - classifier falls back to refactor on errors, bad output or a missing key (never to another vendor)
+2026-12-18T08:44:09.7938524Z   ---
+2026-12-18T08:44:09.7938791Z   duration_ms: 0.922123
+2026-12-18T08:44:09.7939085Z   type: 'test'
+2026-12-18T08:44:09.7939334Z   ...
+2026-12-18T08:44:09.7939762Z # Subtest: injection review keeps only verbatim quotes
+2026-12-18T08:44:09.7940317Z ok 44 - injection review keeps only verbatim quotes
+2026-12-18T08:44:09.7940704Z   ---
+2026-12-18T08:44:09.7941026Z   duration_ms: 0.492775
+2026-12-18T08:44:09.7941323Z   type: 'test'
+2026-12-18T08:44:09.7941587Z   ...
+2026-12-18T08:44:09.8254824Z # Subtest: outcome: failed beats everything, pending inside window, clean after
+2026-12-18T08:44:09.8256538Z ok 45 - outcome: failed beats everything, pending inside window, clean after
+2026-12-18T08:44:09.8257421Z   ---
+2026-12-18T08:44:09.8257890Z   duration_ms: 0.514589
+2026-12-18T08:44:09.8258595Z   type: 'test'
+2026-12-18T08:44:09.8259016Z   ...
+2026-12-18T08:44:09.8259629Z # Subtest: suspected signals expire after the window plus the expiry
+2026-12-18T08:44:09.8260477Z ok 46 - suspected signals expire after the window plus the expiry
+2026-12-18T08:44:09.8261019Z   ---
+2026-12-18T08:44:09.8261464Z   duration_ms: 0.190764
+2026-12-18T08:44:09.8261932Z   type: 'test'
+2026-12-18T08:44:09.8262364Z   ...
+2026-12-18T08:44:09.8262847Z # Subtest: late confirmation allowed for 90 days
+2026-12-18T08:44:09.8263914Z ok 47 - late confirmation allowed for 90 days
+2026-12-18T08:44:09.8264473Z   ---
+2026-12-18T08:44:09.8264857Z   duration_ms: 0.113706
+2026-12-18T08:44:09.8265552Z   type: 'test'
+2026-12-18T08:44:09.8265918Z   ...
+2026-12-18T08:44:09.8266373Z # Subtest: incident causality
+2026-12-18T08:44:09.8266863Z ok 48 - incident causality
+2026-12-18T08:44:09.8267292Z   ---
+2026-12-18T08:44:09.8267727Z   duration_ms: 0.108336
+2026-12-18T08:44:09.8268143Z   type: 'test'
+2026-12-18T08:44:09.8268539Z   ...
+2026-12-18T08:44:09.8268987Z # Subtest: severity mapping
+2026-12-18T08:44:09.8269427Z ok 49 - severity mapping
+2026-12-18T08:44:09.8269828Z   ---
+2026-12-18T08:44:09.8270183Z   duration_ms: 0.082706
+2026-12-18T08:44:09.8270611Z   type: 'test'
+2026-12-18T08:44:09.8270985Z   ...
+2026-12-18T08:44:09.8271574Z # Subtest: probation is derived: clears after 3 clean merged after the confirmation
+2026-12-18T08:44:09.8272380Z ok 50 - probation is derived: clears after 3 clean merged after the confirmation
+2026-12-18T08:44:09.8272980Z   ---
+2026-12-18T08:44:09.8273439Z   duration_ms: 0.831345
+2026-12-18T08:44:09.8273888Z   type: 'test'
+2026-12-18T08:44:09.8274267Z   ...
+2026-12-18T08:44:09.8274757Z # Subtest: review hold while a suspected signal is open
+2026-12-18T08:44:09.8275593Z ok 51 - review hold while a suspected signal is open
+2026-12-18T08:44:09.8276130Z   ---
+2026-12-18T08:44:09.8276565Z   duration_ms: 0.124478
+2026-12-18T08:44:09.8277007Z   type: 'test'
+2026-12-18T08:44:09.8277402Z   ...
+2026-12-18T08:44:09.8642784Z # Subtest: L3 with green build may self-merge; without a PR it's if-green
+2026-12-18T08:44:09.8643742Z ok 52 - L3 with green build may self-merge; without a PR it's if-green
+2026-12-18T08:44:09.8665793Z   ---
+2026-12-18T08:44:09.8695825Z   duration_ms: 3.07806
+2026-12-18T08:44:09.8705876Z   type: 'test'
+2026-12-18T08:44:09.8709941Z   ...
+2026-12-18T08:44:09.8710760Z # Subtest: demo turn: confirmed INC-42 → earned L2, effective L1, 2 approvals
+2026-12-18T08:44:09.8711324Z ok 53 - demo turn: confirmed INC-42 → earned L2, effective L1, 2 approvals
+2026-12-18T08:44:09.8711626Z   ---
+2026-12-18T08:44:09.8711878Z   duration_ms: 0.962154
+2026-12-18T08:44:09.8712090Z   type: 'test'
+2026-12-18T08:44:09.8712273Z   ...
+2026-12-18T08:44:09.8712605Z # Subtest: blocked decisions never print 'Lundefined' (v1.1 bug)
+2026-12-18T08:44:09.8713042Z ok 54 - blocked decisions never print 'Lundefined' (v1.1 bug)
+2026-12-18T08:44:09.8713525Z   ---
+2026-12-18T08:44:09.8713990Z   duration_ms: 1.304048
+2026-12-18T08:44:09.8714420Z   type: 'test'
+2026-12-18T08:44:09.8714828Z   ...
+2026-12-18T08:44:09.8715786Z # Subtest: no history → L1, 2 approvals, honest sentence
+2026-12-18T08:44:09.8716532Z ok 55 - no history → L1, 2 approvals, honest sentence
+2026-12-18T08:44:09.8716958Z   ---
+2026-12-18T08:44:09.8717269Z   duration_ms: 0.228314
+2026-12-18T08:44:09.8717575Z   type: 'test'
+2026-12-18T08:44:09.8717816Z   ...
+2026-12-18T08:44:09.8718103Z # Subtest: L0 is blocked
+2026-12-18T08:44:09.8718431Z ok 56 - L0 is blocked
+2026-12-18T08:44:09.8718747Z   ---
+2026-12-18T08:44:09.8719022Z   duration_ms: 0.308071
+2026-12-18T08:44:09.8719328Z   type: 'test'
+2026-12-18T08:44:09.8719583Z   ...
+2026-12-18T08:44:09.8720120Z # Subtest: self-merge withheld at L3 for critical, review, warn and fallback shapes, with reasons
+2026-12-18T08:44:09.8721167Z ok 57 - self-merge withheld at L3 for critical, review, warn and fallback shapes, with reasons
+2026-12-18T08:44:09.8721675Z   ---
+2026-12-18T08:44:09.8721948Z   duration_ms: 0.574353
+2026-12-18T08:44:09.8722290Z   type: 'test'
+2026-12-18T08:44:09.8722550Z   ...
+2026-12-18T08:44:09.8722933Z # Subtest: approvals come from settings
+2026-12-18T08:44:09.8723415Z ok 58 - approvals come from settings
+2026-12-18T08:44:09.8723804Z   ---
+2026-12-18T08:44:09.8724087Z   duration_ms: 0.22823
+2026-12-18T08:44:09.8724364Z   type: 'test'
+2026-12-18T08:44:09.8724753Z   ...
+2026-12-18T08:44:09.8725433Z # Subtest: AI-chosen shapes are capped at L1 and at the agent's lowest level in that service
+2026-12-18T08:44:09.8726295Z ok 59 - AI-chosen shapes are capped at L1 and at the agent's lowest level in that service
+2026-12-18T08:44:09.8726785Z   ---
+2026-12-18T08:44:09.8727053Z   duration_ms: 0.231047
+2026-12-18T08:44:09.8727299Z   type: 'test'
+2026-12-18T08:44:09.8727506Z   ...
+2026-12-18T08:44:09.9054920Z # queue rejected concurrency keys; pushing without them
+2026-12-18T08:44:09.9076165Z # Subtest: enqueue drops concurrency keys after the queue rejects them, and keeps working
+2026-12-18T08:44:09.9078389Z ok 60 - enqueue drops concurrency keys after the queue rejects them, and keeps working
+2026-12-18T08:44:09.9078798Z   ---
+2026-12-18T08:44:09.9079043Z   duration_ms: 11.213442
+2026-12-18T08:44:09.9079272Z   type: 'test'
+2026-12-18T08:44:09.9079471Z   ...
+2026-12-18T08:44:09.9409528Z # Subtest: glob semantics
+2026-12-18T08:44:09.9410008Z ok 61 - glob semantics
+2026-12-18T08:44:09.9410384Z   ---
+2026-12-18T08:44:09.9410688Z   duration_ms: 0.825079
+2026-12-18T08:44:09.9411030Z   type: 'test'
+2026-12-18T08:44:09.9411463Z   ...
+2026-12-18T08:44:09.9411956Z # Subtest: service: longest pattern wins, critical first for multi-service PRs
+2026-12-18T08:44:09.9412635Z ok 62 - service: longest pattern wins, critical first for multi-service PRs
+2026-12-18T08:44:09.9413102Z   ---
+2026-12-18T08:44:09.9413422Z   duration_ms: 0.33693
+2026-12-18T08:44:09.9413757Z   type: 'test'
+2026-12-18T08:44:09.9414050Z   ...
+2026-12-18T08:44:09.9414604Z # Subtest: class: riskiest any-match class wins; unmatched files ignored
+2026-12-18T08:44:09.9417928Z ok 63 - class: riskiest any-match class wins; unmatched files ignored
+2026-12-18T08:44:09.9418602Z   ---
+2026-12-18T08:44:09.9418891Z   duration_ms: 0.414086
+2026-12-18T08:44:09.9419221Z   type: 'test'
+2026-12-18T08:44:09.9419453Z   ...
+2026-12-18T08:44:09.9419864Z # Subtest: class: only-classes need every file to match one of them
+2026-12-18T08:44:09.9420443Z ok 64 - class: only-classes need every file to match one of them
+2026-12-18T08:44:09.9420825Z   ---
+2026-12-18T08:44:09.9421107Z   duration_ms: 0.323201
+2026-12-18T08:44:09.9421395Z   type: 'test'
+2026-12-18T08:44:09.9421679Z   ...
+2026-12-18T08:44:09.9422254Z # Subtest: class: a test-only change inside src/domain is test-fix; code + tests is business-logic
+2026-12-18T08:44:09.9423015Z ok 65 - class: a test-only change inside src/domain is test-fix; code + tests is business-logic
+2026-12-18T08:44:09.9423523Z   ---
+2026-12-18T08:44:09.9423729Z   duration_ms: 0.100008
+2026-12-18T08:44:09.9423975Z   type: 'test'
+2026-12-18T08:44:09.9424290Z   ...
+2026-12-18T08:44:09.9428134Z # Subtest: riskier picks the earlier class in risk order
+2026-12-18T08:44:09.9428725Z ok 66 - riskier picks the earlier class in risk order
+2026-12-18T08:44:09.9429225Z   ---
+2026-12-18T08:44:09.9429561Z   duration_ms: 0.077501
+2026-12-18T08:44:09.9429878Z   type: 'test'
+2026-12-18T08:44:09.9430205Z   ...
+2026-12-18T08:44:09.9430645Z # Subtest: Jira key: branch first, then title, configured projects only
+2026-12-18T08:44:09.9431258Z ok 67 - Jira key: branch first, then title, configured projects only
+2026-12-18T08:44:09.9431767Z   ---
+2026-12-18T08:44:09.9432056Z   duration_ms: 0.291038
+2026-12-18T08:44:09.9432303Z   type: 'test'
+2026-12-18T08:44:09.9432536Z   ...
+2026-12-18T08:44:09.9432742Z # Subtest: revert detection
+2026-12-18T08:44:09.9433017Z ok 68 - revert detection
+2026-12-18T08:44:09.9433550Z   ---
+2026-12-18T08:44:09.9433763Z   duration_ms: 0.18874
+2026-12-18T08:44:09.9433977Z   type: 'test'
+2026-12-18T08:44:09.9434221Z   ...
+2026-12-18T08:44:09.9798648Z # Subtest: incomplete beta matches known values
+2026-12-18T08:44:09.9799223Z ok 69 - incomplete beta matches known values
+2026-12-18T08:44:09.9799751Z   ---
+2026-12-18T08:44:09.9800032Z   duration_ms: 1.347713
+2026-12-18T08:44:09.9800339Z   type: 'test'
+2026-12-18T08:44:09.9800641Z   ...
+2026-12-18T08:44:09.9800964Z # Subtest: lower bound and level for 0/0
+2026-12-18T08:44:09.9801422Z ok 70 - lower bound and level for 0/0
+2026-12-18T08:44:09.9801770Z   ---
+2026-12-18T08:44:09.9802047Z   duration_ms: 1.214469
+2026-12-18T08:44:09.9802328Z   type: 'test'
+2026-12-18T08:44:09.9802973Z   ...
+2026-12-18T08:44:09.9812409Z # Subtest: lower bound and level for 4/5
+2026-12-18T08:44:09.9812930Z ok 71 - lower bound and level for 4/5
+2026-12-18T08:44:09.9813422Z   ---
+2026-12-18T08:44:09.9813719Z   duration_ms: 0.537359
+2026-12-18T08:44:09.9814144Z   type: 'test'
+2026-12-18T08:44:09.9814438Z   ...
+2026-12-18T08:44:09.9814856Z # Subtest: lower bound and level for 5/5
+2026-12-18T08:44:09.9815483Z ok 72 - lower bound and level for 5/5
+2026-12-18T08:44:09.9815837Z   ---
+2026-12-18T08:44:09.9816182Z   duration_ms: 0.5719
+2026-12-18T08:44:09.9816523Z   type: 'test'
+2026-12-18T08:44:09.9816823Z   ...
+2026-12-18T08:44:09.9817222Z # Subtest: lower bound and level for 2/5
+2026-12-18T08:44:09.9817618Z ok 73 - lower bound and level for 2/5
+2026-12-18T08:44:09.9818001Z   ---
+2026-12-18T08:44:09.9818343Z   duration_ms: 0.79309
+2026-12-18T08:44:09.9818670Z   type: 'test'
+2026-12-18T08:44:09.9830625Z   ...
+2026-12-18T08:44:09.9831151Z # Subtest: lower bound and level for 1/5
+2026-12-18T08:44:09.9831601Z ok 74 - lower bound and level for 1/5
+2026-12-18T08:44:09.9831926Z   ---
+2026-12-18T08:44:09.9832295Z   duration_ms: 0.464004
+2026-12-18T08:44:09.9832580Z   type: 'test'
+2026-12-18T08:44:09.9832852Z   ...
+2026-12-18T08:44:09.9833191Z # Subtest: lower bound and level for 6/11
+2026-12-18T08:44:09.9833612Z ok 75 - lower bound and level for 6/11
+2026-12-18T08:44:09.9833999Z   ---
+2026-12-18T08:44:09.9834266Z   duration_ms: 0.78548
+2026-12-18T08:44:09.9834616Z   type: 'test'
+2026-12-18T08:44:09.9834887Z   ...
+2026-12-18T08:44:09.9835478Z # Subtest: lower bound and level for 9/10
+2026-12-18T08:44:09.9835977Z ok 76 - lower bound and level for 9/10
+2026-12-18T08:44:09.9836279Z   ---
+2026-12-18T08:44:09.9836567Z   duration_ms: 0.136745
+2026-12-18T08:44:09.9836869Z   type: 'test'
+2026-12-18T08:44:09.9837132Z   ...
+2026-12-18T08:44:09.9837422Z # Subtest: lower bound and level for 8/10
+2026-12-18T08:44:09.9837795Z ok 77 - lower bound and level for 8/10
+2026-12-18T08:44:09.9838142Z   ---
+2026-12-18T08:44:09.9838376Z   duration_ms: 0.258587
+2026-12-18T08:44:09.9838665Z   type: 'test'
+2026-12-18T08:44:09.9838940Z   ...
+2026-12-18T08:44:09.9839237Z # Subtest: lower bound and level for 10/10
+2026-12-18T08:44:09.9839591Z ok 78 - lower bound and level for 10/10
+2026-12-18T08:44:09.9839931Z   ---
+2026-12-18T08:44:09.9840189Z   duration_ms: 0.27689
+2026-12-18T08:44:09.9840445Z   type: 'test'
+2026-12-18T08:44:09.9840699Z   ...
+2026-12-18T08:44:09.9840935Z # Subtest: lower bound and level for 10/11
+2026-12-18T08:44:09.9841223Z ok 79 - lower bound and level for 10/11
+2026-12-18T08:44:09.9841492Z   ---
+2026-12-18T08:44:09.9841692Z   duration_ms: 0.303311
+2026-12-18T08:44:09.9841964Z   type: 'test'
+2026-12-18T08:44:09.9842218Z   ...
+2026-12-18T08:44:09.9842552Z # Subtest: lower bound and level for 11/11
+2026-12-18T08:44:09.9842865Z ok 80 - lower bound and level for 11/11
+2026-12-18T08:44:09.9843102Z   ---
+2026-12-18T08:44:09.9843325Z   duration_ms: 0.082809
+2026-12-18T08:44:09.9843555Z   type: 'test'
+2026-12-18T08:44:09.9843763Z   ...
+2026-12-18T08:44:09.9844109Z # Subtest: lower bound and level for 11/12
+2026-12-18T08:44:09.9844434Z ok 81 - lower bound and level for 11/12
+2026-12-18T08:44:09.9844743Z   ---
+2026-12-18T08:44:09.9844989Z   duration_ms: 0.092784
+2026-12-18T08:44:09.9845418Z   type: 'test'
+2026-12-18T08:44:09.9845875Z   ...
+2026-12-18T08:44:09.9846167Z # Subtest: lower bound and level for 12/12
+2026-12-18T08:44:09.9846646Z ok 82 - lower bound and level for 12/12
+2026-12-18T08:44:09.9846942Z   ---
+2026-12-18T08:44:09.9847240Z   duration_ms: 0.065828
+2026-12-18T08:44:09.9847496Z   type: 'test'
+2026-12-18T08:44:09.9847704Z   ...
+2026-12-18T08:44:09.9847966Z # Subtest: lower bound and level for 16/17
+2026-12-18T08:44:09.9848258Z ok 83 - lower bound and level for 16/17
+2026-12-18T08:44:09.9848518Z   ---
+2026-12-18T08:44:09.9848769Z   duration_ms: 0.058515
+2026-12-18T08:44:09.9849088Z   type: 'test'
+2026-12-18T08:44:09.9849342Z   ...
+2026-12-18T08:44:09.9849599Z # Subtest: lower bound and level for 16/18
+2026-12-18T08:44:09.9850047Z ok 84 - lower bound and level for 16/18
+2026-12-18T08:44:09.9850282Z   ---
+2026-12-18T08:44:09.9850509Z   duration_ms: 0.054581
+2026-12-18T08:44:09.9850840Z   type: 'test'
+2026-12-18T08:44:09.9851076Z   ...
+2026-12-18T08:44:09.9851365Z # Subtest: lower bound and level for 19/21
+2026-12-18T08:44:09.9851691Z ok 85 - lower bound and level for 19/21
+2026-12-18T08:44:09.9851981Z   ---
+2026-12-18T08:44:09.9852182Z   duration_ms: 0.057332
+2026-12-18T08:44:09.9852388Z   type: 'test'
+2026-12-18T08:44:09.9852619Z   ...
+2026-12-18T08:44:09.9853021Z # Subtest: record ignores excused, pending and unscored outcomes
+2026-12-18T08:44:09.9853619Z ok 86 - record ignores excused, pending and unscored outcomes
+2026-12-18T08:44:09.9854050Z   ---
+2026-12-18T08:44:09.9854318Z   duration_ms: 0.140349
+2026-12-18T08:44:09.9854593Z   type: 'test'
+2026-12-18T08:44:09.9854911Z   ...
+2026-12-18T08:44:09.9858817Z # Subtest: empty record is L1 at the prior's lower bound
+2026-12-18T08:44:09.9859459Z ok 87 - empty record is L1 at the prior's lower bound
+2026-12-18T08:44:09.9860413Z   ---
+2026-12-18T08:44:09.9860796Z   duration_ms: 0.077996
+2026-12-18T08:44:09.9861205Z   type: 'test'
+2026-12-18T08:44:09.9861494Z   ...
+2026-12-18T08:44:09.9861907Z # Subtest: lowerBound rejects impossible counts
+2026-12-18T08:44:09.9862433Z ok 88 - lowerBound rejects impossible counts
+2026-12-18T08:44:09.9862767Z   ---
+2026-12-18T08:44:09.9863083Z   duration_ms: 0.205462
+2026-12-18T08:44:09.9863406Z   type: 'test'
+2026-12-18T08:44:09.9863662Z   ...
+2026-12-18T08:44:10.0217206Z # Subtest: viewer: one check per project per request, fails closed, redacts keys in text, keeps shas
+2026-12-18T08:44:10.0220556Z ok 89 - viewer: one check per project per request, fails closed, redacts keys in text, keeps shas
+2026-12-18T08:44:10.0221102Z   ---
+2026-12-18T08:44:10.0221486Z   duration_ms: 1.443533
+2026-12-18T08:44:10.0221842Z   type: 'test'
+2026-12-18T08:44:10.0222128Z   ...
+2026-12-18T08:44:10.0225714Z # Subtest: who decided, in words: no account id ever comes back
+2026-12-18T08:44:10.0226356Z ok 90 - who decided, in words: no account id ever comes back
+2026-12-18T08:44:10.0226782Z   ---
+2026-12-18T08:44:10.0227035Z   duration_ms: 0.285818
+2026-12-18T08:44:10.0227334Z   type: 'test'
+2026-12-18T08:44:10.0227614Z   ...
+2026-12-18T08:44:10.0232459Z # Subtest: Confluence admin check goes through the port
+2026-12-18T08:44:10.0232983Z ok 91 - Confluence admin check goes through the port
+2026-12-18T08:44:10.0233357Z   ---
+2026-12-18T08:44:10.0233650Z   duration_ms: 0.221611
+2026-12-18T08:44:10.0233887Z   type: 'test'
+2026-12-18T08:44:10.0234221Z   ...
+2026-12-18T08:44:10.0234787Z # Subtest: snapshot namespacing: keys get the prefix everywhere; repos, PRs and sources can't match live ones
+2026-12-18T08:44:10.0235752Z ok 92 - snapshot namespacing: keys get the prefix everywhere; repos, PRs and sources can't match live ones
+2026-12-18T08:44:10.0236133Z   ---
+2026-12-18T08:44:10.0236328Z   duration_ms: 0.545477
+2026-12-18T08:44:10.0236578Z   type: 'test'
+2026-12-18T08:44:10.0236840Z   ...
+2026-12-18T08:44:10.4613435Z # Subtest: board, evidence, history and panel: keys the viewer can't browse are redacted, people are words, times are UTC
+2026-12-18T08:44:10.4614686Z ok 93 - board, evidence, history and panel: keys the viewer can't browse are redacted, people are words, times are UTC
+2026-12-18T08:44:10.4615824Z   ---
+2026-12-18T08:44:10.4616196Z   duration_ms: 368.205512
+2026-12-18T08:44:10.4616635Z   type: 'test'
+2026-12-18T08:44:10.4616880Z   ...
+2026-12-18T08:44:10.5126049Z # Subtest: suspected countdown and possible bad input on the panel
+2026-12-18T08:44:10.5127032Z ok 94 - suspected countdown and possible bad input on the panel
+2026-12-18T08:44:10.5127526Z   ---
+2026-12-18T08:44:10.5128030Z   duration_ms: 50.996728
+2026-12-18T08:44:10.5128460Z   type: 'test'
+2026-12-18T08:44:10.5129056Z   ...
+2026-12-18T08:44:10.5170626Z # Subtest: settings: a rejected save surfaces its reason; removing an account is audited without its id
+2026-12-18T08:44:10.5171775Z ok 95 - settings: a rejected save surfaces its reason; removing an account is audited without its id
+2026-12-18T08:44:10.5172268Z   ---
+2026-12-18T08:44:10.5172633Z   duration_ms: 4.497036
+2026-12-18T08:44:10.5173531Z   type: 'test'
+2026-12-18T08:44:10.5173812Z   ...
+2026-12-18T08:44:10.7882352Z # Subtest: snapshot: export has no account ids; import is queued, namespaced, and imported items can be decided by admins
+2026-12-18T08:44:10.7884418Z ok 96 - snapshot: export has no account ids; import is queued, namespaced, and imported items can be decided by admins
+2026-12-18T08:44:10.7885838Z   ---
+2026-12-18T08:44:10.7886413Z   duration_ms: 269.438192
+2026-12-18T08:44:10.7886913Z   type: 'test'
+2026-12-18T08:44:10.7887363Z   ...
+2026-12-18T08:44:10.7888079Z # Subtest: links: admin-only Jira resolvers; Confluence pairing needs a Confluence admin
+2026-12-18T08:44:10.7889120Z ok 97 - links: admin-only Jira resolvers; Confluence pairing needs a Confluence admin
+2026-12-18T08:44:10.7890040Z   ---
+2026-12-18T08:44:10.7890988Z   duration_ms: 1.414208
+2026-12-18T08:44:10.7891329Z   type: 'test'
+2026-12-18T08:44:10.7891676Z   ...
+2026-12-18T08:44:10.7972523Z 1..97
+2026-12-18T08:44:10.7972940Z # tests 97
+2026-12-18T08:44:10.7973333Z # suites 0
+2026-12-18T08:44:10.7973614Z # pass 97
+2026-12-18T08:44:10.7973971Z # fail 0
+2026-12-18T08:44:10.7974296Z # cancelled 0
+2026-12-18T08:44:10.7986578Z # skipped 0
+2026-12-18T08:44:10.7987102Z # todo 0
+2026-12-18T08:44:10.7987481Z # duration_ms 7976.07344
+2026-12-18T08:44:10.8095748Z ##[group]Run for f in board panel admin; do npx esbuild "src/frontend/$f.jsx" --bundle --outfile=/dev/null --loader:.jsx=jsx; done
+2026-12-18T08:44:10.8096493Z for f in board panel admin; do npx esbuild "src/frontend/$f.jsx" --bundle --outfile=/dev/null --loader:.jsx=jsx; done
+2026-12-18T08:44:10.8118853Z shell: /usr/bin/bash -e {0}
+2026-12-18T08:44:10.8119202Z env:
+2026-12-18T08:44:10.8119710Z   LESSEL_TEST_DB: ***127.0.0.1:3306/lessel_test
+2026-12-18T08:44:10.8120066Z   LESSEL_REQUIRE_DB: 1
+2026-12-18T08:44:10.8120363Z ##[endgroup]
+2026-12-18T08:44:11.0494583Z 
+2026-12-18T08:44:11.0496298Z   ../../../../../dev/null  1.2mb ⚠️
+2026-12-18T08:44:11.0496563Z 
+2026-12-18T08:44:11.0496720Z ⚡ Done in 43ms
+2026-12-18T08:44:11.2867559Z 
+2026-12-18T08:44:11.2876619Z   ../../../../../dev/null  1.2mb ⚠️
+2026-12-18T08:44:11.2876946Z 
+2026-12-18T08:44:11.2877090Z ⚡ Done in 47ms
+2026-12-18T08:44:11.5045295Z 
+2026-12-18T08:44:11.5046035Z   ../../../../../dev/null  1.2mb ⚠️
+2026-12-18T08:44:11.5046485Z 
+2026-12-18T08:44:11.5046601Z ⚡ Done in 43ms
+2026-12-18T08:44:11.5147563Z ##[group]Run npm i -g @forge/cli
+2026-12-18T08:44:11.5147889Z npm i -g @forge/cli
+2026-12-18T08:44:11.5148241Z npm run lint:offline
+2026-12-18T08:44:11.5148560Z node scripts/offline-lint.js demo/agents-app
+2026-12-18T08:44:11.5148928Z node scripts/offline-lint.js bitbucket-app
+2026-12-18T08:44:11.5171168Z shell: /usr/bin/bash -e {0}
+2026-12-18T08:44:11.5171471Z env:
+2026-12-18T08:44:11.5172193Z   LESSEL_TEST_DB: ***127.0.0.1:3306/lessel_test
+2026-12-18T08:44:11.5172566Z   LESSEL_REQUIRE_DB: 1
+2026-12-18T08:44:11.5172835Z ##[endgroup]
+2026-12-18T08:44:16.6921748Z 
+2026-12-18T08:44:16.6922669Z added 708 packages in 5s
+2026-12-18T08:44:16.6922956Z 
+2026-12-18T08:44:16.6923136Z 165 packages are looking for funding
+2026-12-18T08:44:16.6923659Z   run `npm fund` for details
+2026-12-18T08:44:16.7769732Z 
+2026-12-18T08:44:16.7770558Z > lessel@0.1.0 lint:offline
+2026-12-18T08:44:16.7771040Z > node scripts/offline-lint.js
+2026-12-18T08:44:16.7771386Z 
+2026-12-18T08:44:19.4132267Z No issues found.
+2026-12-18T08:44:19.4132509Z 
+2026-12-18T08:44:20.2645381Z No issues found.
+2026-12-18T08:44:20.2645773Z 
+2026-12-18T08:44:21.3407408Z No issues found.
+2026-12-18T08:44:21.3407807Z 
+2026-12-18T08:44:21.3632422Z Post job cleanup.
+2026-12-18T08:44:21.4527527Z (node:3146) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T08:44:21.4528429Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T08:44:21.4529763Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-af5e5a79b36a2e1482784893e5dcf24b1b420fcf95467c110e3cadf221bbf6d5, not saving cache.
+2026-12-18T08:44:21.4628058Z Post job cleanup.
+2026-12-18T08:44:21.5267025Z [command]/usr/bin/git version
+2026-12-18T08:44:21.5297324Z git version 2.56.1
+2026-12-18T08:44:21.5322208Z Temporarily overriding HOME='/home/runner/work/_temp/21a1f544-c95c-4739-8c41-e10145c17d8e' before making global git config changes
+2026-12-18T08:44:21.5323712Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T08:44:21.5327668Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Lessel/Lessel
+2026-12-18T08:44:21.5354879Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T08:44:21.5379705Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T08:44:21.5586725Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T08:44:21.5623515Z http.https://github.com/.extraheader
+2026-12-18T08:44:21.5624859Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-18T08:44:21.5650771Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T08:44:21.5857328Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T08:44:21.5891003Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T08:44:21.6139414Z Print service container logs: f1b3f2ff6efe4e698c3311f32f97c997_mariadb1011_0992ec
+2026-12-18T08:44:21.6142797Z ##[command]/usr/bin/docker logs --details c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7
+2026-12-18T08:44:21.6254644Z  2026-12-18 08:43:28+00:00 [Warn] [Entrypoint]: /sys/fs/cgroup///memory.pressure not writable, functionality unavailable to MariaDB
+2026-12-18T08:44:21.6255510Z  2026-12-18 08:43:28+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:10.11.20+maria~ubu2204 started.
+2026-12-18T08:44:21.6256359Z  2026-12-18  8:43:28 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl kernel.io_uring_disabled has the value 2, or 1 and the user of the process is not a member of sysctl kernel.io_uring_group. (see man 2 io_uring_setup).
+2026-12-18T08:44:21.6257046Z  create_uring failed: falling back to libaio
+2026-12-18T08:44:21.6257732Z  2026-12-18  8:43:30 0 [Note] Starting MariaDB 10.11.20-MariaDB-ubu2204 source revision 520b19798e0efd2424f71e504aef0eab4e238a4a server_uid ceY2fKyvha9VGOah+VteklaTGk4= as process 94
+2026-12-18T08:44:21.6258320Z  2026-12-18  8:43:30 0 [Note] InnoDB: Compressed tables use zlib 1.2.11
+2026-12-18T08:44:21.6258673Z  2026-12-18  8:43:30 0 [Note] InnoDB: Using transactional memory
+2026-12-18T08:44:21.6259053Z  2026-12-18  8:43:30 0 [Note] InnoDB: Number of transaction pools: 1
+2026-12-18T08:44:21.6259398Z  2026-12-18  8:43:30 0 [Note] InnoDB: Using AVX512 instructions
+2026-12-18T08:44:21.6260225Z  2026-12-18  8:43:30 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl kernel.io_uring_disabled has the value 2, or 1 and the user of the process is not a member of sysctl kernel.io_uring_group. (see man 2 io_uring_setup).
+2026-12-18T08:44:21.6260899Z  create_uring failed: falling back to libaio
+2026-12-18T08:44:21.6261215Z  2026-12-18  8:43:30 0 [Note] InnoDB: Using Linux native AIO
+2026-12-18T08:44:21.6261605Z  2026-12-18  8:43:30 0 [Note] InnoDB: innodb_buffer_pool_size_max=8388608m, innodb_buffer_pool_size=128m
+2026-12-18T08:44:21.6262066Z  2026-12-18  8:43:30 0 [Note] InnoDB: Completed initialization of buffer pool
+2026-12-18T08:44:21.6262578Z  2026-12-18  8:43:30 0 [Note] InnoDB: File system buffers for log disabled (block size=4096 bytes)
+2026-12-18T08:44:21.6263031Z  2026-12-18  8:43:30 0 [Note] InnoDB: End of log at LSN=44404
+2026-12-18T08:44:21.6263405Z  2026-12-18  8:43:30 0 [Note] InnoDB: 128 rollback segments are active.
+2026-12-18T08:44:21.6263912Z  2026-12-18  8:43:30 0 [Note] InnoDB: Setting file './ibtmp1' size to 12.000MiB. Physically writing the file full; Please wait ...
+2026-12-18T08:44:21.6264366Z  2026-12-18  8:43:30 0 [Note] InnoDB: File './ibtmp1' size is now 12.000MiB.
+2026-12-18T08:44:21.6264760Z  2026-12-18  8:43:30 0 [Note] InnoDB: log sequence number 44404; transaction id 14
+2026-12-18T08:44:21.6265243Z  2026-12-18  8:43:30 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-12-18T08:44:21.6265603Z  2026-12-18  8:43:30 0 [Note] mariadbd: ready for connections.
+2026-12-18T08:44:21.6266057Z  Version: '10.11.20-MariaDB-ubu2204'  socket: '/run/mysqld/mysqld.sock'  port: 0  mariadb.org binary distribution
+2026-12-18T08:44:21.6266501Z  2026-12-18  8:43:32 0 [Note] mariadbd (initiated by: unknown): Normal shutdown
+2026-12-18T08:44:21.6266885Z  2026-12-18  8:43:32 0 [Note] InnoDB: FTS optimize thread exiting.
+2026-12-18T08:44:21.6267215Z  2026-12-18  8:43:32 0 [Note] InnoDB: Starting shutdown...
+2026-12-18T08:44:21.6267572Z  2026-12-18  8:43:32 0 [Note] InnoDB: Dumping buffer pool(s) to /var/lib/mysql/ib_buffer_pool
+2026-12-18T08:44:21.6268017Z  2026-12-18  8:43:32 0 [Note] InnoDB: Buffer pool(s) dump completed at 261218  8:43:32
+2026-12-18T08:44:21.6268403Z  2026-12-18  8:43:32 0 [Note] InnoDB: Removed temporary tablespace data file: "./ibtmp1"
+2026-12-18T08:44:21.6268818Z  2026-12-18  8:43:32 0 [Note] Shutdown completed; log sequence number 44776; transaction id 15
+2026-12-18T08:44:21.6269284Z  2026-12-18  8:43:32 0 [Note] mariadbd: Shutdown complete
+2026-12-18T08:44:21.6269970Z  2026-12-18  8:43:32 0 [Note] Starting MariaDB 10.11.20-MariaDB-ubu2204 source revision 520b19798e0efd2424f71e504aef0eab4e238a4a server_uid ceY2fKyvha9VGOah+VteklaTGk4= as process 1
+2026-12-18T08:44:21.6270557Z  2026-12-18  8:43:32 0 [Note] InnoDB: Compressed tables use zlib 1.2.11
+2026-12-18T08:44:21.6270909Z  2026-12-18  8:43:32 0 [Note] InnoDB: Using transactional memory
+2026-12-18T08:44:21.6271280Z  2026-12-18  8:43:32 0 [Note] InnoDB: Number of transaction pools: 1
+2026-12-18T08:44:21.6271613Z  2026-12-18  8:43:32 0 [Note] InnoDB: Using AVX512 instructions
+2026-12-18T08:44:21.6272295Z  2026-12-18  8:43:32 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl kernel.io_uring_disabled has the value 2, or 1 and the user of the process is not a member of sysctl kernel.io_uring_group. (see man 2 io_uring_setup).
+2026-12-18T08:44:21.6272923Z  create_uring failed: falling back to libaio
+2026-12-18T08:44:21.6273207Z  2026-12-18  8:43:32 0 [Note] InnoDB: Using Linux native AIO
+2026-12-18T08:44:21.6273658Z  2026-12-18  8:43:32 0 [Note] InnoDB: innodb_buffer_pool_size_max=8388608m, innodb_buffer_pool_size=128m
+2026-12-18T08:44:21.6274069Z  2026-12-18  8:43:32 0 [Note] InnoDB: Completed initialization of buffer pool
+2026-12-18T08:44:21.6274505Z  2026-12-18  8:43:32 0 [Note] InnoDB: File system buffers for log disabled (block size=4096 bytes)
+2026-12-18T08:44:21.6274875Z  2026-12-18  8:43:32 0 [Note] InnoDB: End of log at LSN=44776
+2026-12-18T08:44:21.6281534Z  2026-12-18  8:43:32 0 [Note] InnoDB: 128 rollback segments are active.
+2026-12-18T08:44:21.6282163Z  2026-12-18  8:43:32 0 [Note] InnoDB: Setting file './ibtmp1' size to 12.000MiB. Physically writing the file full; Please wait ...
+2026-12-18T08:44:21.6282731Z  2026-12-18  8:43:32 0 [Note] InnoDB: File './ibtmp1' size is now 12.000MiB.
+2026-12-18T08:44:21.6283167Z  2026-12-18  8:43:32 0 [Note] InnoDB: log sequence number 44776; transaction id 15
+2026-12-18T08:44:21.6283827Z  2026-12-18  8:43:32 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-12-18T08:44:21.6284212Z  2026-12-18  8:43:32 0 [Note] InnoDB: Loading buffer pool(s) from /var/lib/mysql/ib_buffer_pool
+2026-12-18T08:44:21.6284748Z  2026-12-18  8:43:32 0 [Warning] You need to use --log-bin to make --expire-logs-days or --binlog-expire-logs-seconds work.
+2026-12-18T08:44:21.6285460Z  2026-12-18  8:43:32 0 [Note] InnoDB: Buffer pool(s) load completed at 261218  8:43:32
+2026-12-18T08:44:21.6285903Z  2026-12-18  8:43:32 0 [Note] Server socket created on IP: '0.0.0.0', port: '3306'.
+2026-12-18T08:44:21.6286303Z  2026-12-18  8:43:32 0 [Note] Server socket created on IP: '::', port: '3306'.
+2026-12-18T08:44:21.6286649Z  2026-12-18  8:43:32 0 [Note] mariadbd: ready for connections.
+2026-12-18T08:44:21.6287062Z  Version: '10.11.20-MariaDB-ubu2204'  socket: '/run/mysqld/mysqld.sock'  port: 3306  mariadb.org binary distribution
+2026-12-18T08:44:21.6287509Z  2026-12-18 08:43:28+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-12-18T08:44:21.6287966Z  2026-12-18 08:43:28+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:10.11.20+maria~ubu2204 started.
+2026-12-18T08:44:21.6288405Z  2026-12-18 08:43:28+00:00 [Note] [Entrypoint]: Initializing database files
+2026-12-18T08:44:21.6288744Z  2026-12-18 08:43:30+00:00 [Note] [Entrypoint]: Database files initialized
+2026-12-18T08:44:21.6289121Z  2026-12-18 08:43:30+00:00 [Note] [Entrypoint]: Starting temporary server
+2026-12-18T08:44:21.6289457Z  2026-12-18 08:43:30+00:00 [Note] [Entrypoint]: Waiting for server startup
+2026-12-18T08:44:21.6289792Z  2026-12-18 08:43:31+00:00 [Note] [Entrypoint]: Temporary server started.
+2026-12-18T08:44:21.6290179Z  2026-12-18 08:43:32+00:00 [Note] [Entrypoint]: Creating database lessel_test
+2026-12-18T08:44:21.6290497Z  2026-12-18 08:43:32+00:00 [Note] [Entrypoint]: Creating user lessel
+2026-12-18T08:44:21.6290889Z  2026-12-18 08:43:32+00:00 [Note] [Entrypoint]: Giving user lessel access to schema lessel_test
+2026-12-18T08:44:21.6291519Z  2026-12-18 08:43:32+00:00 [Note] [Entrypoint]: Securing system users (equivalent to running mysql_secure_installation)
+2026-12-18T08:44:21.6291928Z  
+2026-12-18T08:44:21.6292167Z  2026-12-18 08:43:32+00:00 [Note] [Entrypoint]: Stopping temporary server
+2026-12-18T08:44:21.6292538Z  2026-12-18 08:43:32+00:00 [Note] [Entrypoint]: Temporary server stopped
+2026-12-18T08:44:21.6292812Z  
+2026-12-18T08:44:21.6293085Z  2026-12-18 08:43:32+00:00 [Note] [Entrypoint]: MariaDB init process done. Ready for start up.
+2026-12-18T08:44:21.6293446Z  
+2026-12-18T08:44:21.6297406Z Stop and remove container: f1b3f2ff6efe4e698c3311f32f97c997_mariadb1011_0992ec
+2026-12-18T08:44:21.6300670Z ##[command]/usr/bin/docker rm --force c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7
+2026-12-18T08:44:27.1734304Z c8e454eb77c72ee2f1ffb12f840816f3580c96c8a1f67f4f6de982b094ea3da7
+2026-12-18T08:44:27.1758886Z Remove container network: github_network_1510112eaf06478c8c2bf304a56825d8
+2026-12-18T08:44:27.1762211Z ##[command]/usr/bin/docker network rm github_network_1510112eaf06478c8c2bf304a56825d8
+2026-12-18T08:44:27.2339207Z github_network_1510112eaf06478c8c2bf304a56825d8
+2026-12-18T08:44:27.2400464Z Cleaning up orphan processes

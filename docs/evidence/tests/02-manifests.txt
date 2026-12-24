@@ -1,0 +1,10 @@
+# Forge manifests validated against the Forge schema (3 apps)
+# Run: 2026-12-24T01:09:14Z UTC | commit 09cab13 | node v22.23.5 | Linux x86_64
+
+$ npm run --silent check:manifest && node scripts/validate-manifest.js demo/agents-app && node scripts/validate-manifest.js bitbucket-app
+
+./manifest.yml matches the @forge/manifest schema
+demo/agents-app/manifest.yml matches the @forge/manifest schema
+bitbucket-app/manifest.yml matches the @forge/manifest schema
+
+# exit code: 0

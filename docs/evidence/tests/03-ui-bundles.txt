@@ -1,0 +1,22 @@
+# UI Kit screens bundle (board, panel, admin)
+# Run: 2026-12-24T01:09:20Z UTC | commit 09cab13 | node v22.23.5 | Linux x86_64
+
+$ for f in board panel admin; do echo "== $f"; npx esbuild "src/frontend/$f.jsx" --bundle --outfile=/dev/null --loader:.jsx=jsx || exit 1; done
+
+== board
+
+  ../../../dev/null  1.2mb ⚠️
+
+⚡ Done in 71ms
+== panel
+
+  ../../../dev/null  1.2mb ⚠️
+
+⚡ Done in 62ms
+== admin
+
+  ../../../dev/null  1.2mb ⚠️
+
+⚡ Done in 55ms
+
+# exit code: 0

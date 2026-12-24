@@ -1,0 +1,18 @@
+# Forge linters, offline (no login), 3 apps
+# Run: 2026-12-24T01:09:49Z UTC | commit 09cab13 | forge 16.2.0
+
+$ node scripts/offline-lint.js .
+No issues found.
+
+# exit code: 0
+
+$ node scripts/offline-lint.js demo/agents-app
+No issues found.
+
+# exit code: 0
+
+$ node scripts/offline-lint.js bitbucket-app
+No issues found.
+
+# exit code: 0
+

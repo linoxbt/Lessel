@@ -1,0 +1,325 @@
+# Demo agent runner (A2A server + Qwen agent loop)
+# Run: 2026-12-24T01:09:21Z UTC | commit 09cab13 | node v22.23.5 | Linux x86_64
+
+$ cd demo/runner && npm test --silent -- --test-reporter=spec
+
+TAP version 13
+# Subtest: reads Jira's data part
+ok 1 - reads Jira's data part
+  ---
+  duration_ms: 0.962372
+  type: 'test'
+  ...
+# Subtest: SendMessage returns a WORKING task wrapped in {task} and starts work
+ok 2 - SendMessage returns a WORKING task wrapped in {task} and starts work
+  ---
+  duration_ms: 1.963252
+  type: 'test'
+  ...
+# Subtest: chat messages complete immediately without starting work
+ok 3 - chat messages complete immediately without starting work
+  ---
+  duration_ms: 0.357111
+  type: 'test'
+  ...
+# Subtest: errors: unknown task, unknown method, streaming, bad request, 0.3 aliases
+ok 4 - errors: unknown task, unknown method, streaming, bad request, 0.3 aliases
+  ---
+  duration_ms: 0.320603
+  type: 'test'
+  ...
+# Subtest: LesselBridge signs requests Lessel accepts, names the agent, and surfaces refusals
+ok 5 - LesselBridge signs requests Lessel accepts, names the agent, and surfaces refusals
+  ---
+  duration_ms: 3.170074
+  type: 'test'
+  ...
+# Subtest: agent emails can come from named env vars when the config leaves them out
+ok 6 - agent emails can come from named env vars when the config leaves them out
+  ---
+  duration_ms: 3.48244
+  type: 'test'
+  ...
+# Rejected request to /a2a/brook: bad
+# Brook's Jira account is acc-brook (map it in Lessel settings).
+# Subtest: assignment → declare-context (before PR) → commit with trailer → PR → Jira comment → COMPLETED
+ok 7 - assignment → declare-context (before PR) → commit with trailer → PR → Jira comment → COMPLETED
+  ---
+  duration_ms: 404.076482
+  type: 'test'
+  ...
+# Subtest: tools refuse paths outside the repo, into .git, or through symlinks
+ok 8 - tools refuse paths outside the repo, into .git, or through symlinks
+  ---
+  duration_ms: 5.887291
+  type: 'test'
+  ...
+# Subtest: accepts a valid FIT and exposes the cloud id
+ok 9 - accepts a valid FIT and exposes the cloud id
+  ---
+  duration_ms: 71.823426
+  type: 'test'
+  ...
+# Subtest: rejects wrong audience, wrong issuer, expired and missing tokens
+ok 10 - rejects wrong audience, wrong issuer, expired and missing tokens
+  ---
+  duration_ms: 39.606563
+  type: 'test'
+  ...
+# Subtest: planted hooks, hooksPath and fsmonitor never run
+ok 11 - planted hooks, hooksPath and fsmonitor never run
+  ---
+  duration_ms: 369.214291
+  type: 'test'
+  ...
+# Subtest: git gets a minimal environment, the exact safe.directory, and credentials only for network commands
+ok 12 - git gets a minimal environment, the exact safe.directory, and credentials only for network commands
+  ---
+  duration_ms: 1.115673
+  type: 'test'
+  ...
+# Subtest: only the listed paths are committed: junk in the tree stays out of the PR
+ok 13 - only the listed paths are committed: junk in the tree stays out of the PR
+  ---
+  duration_ms: 243.981035
+  type: 'test'
+  ...
+# Subtest: a checkout whose .git isn't entirely the runner's is thrown away and cloned again
+ok 14 - a checkout whose .git isn't entirely the runner's is thrown away and cloned again
+  ---
+  duration_ms: 270.036638
+  type: 'test'
+  ...
+# Subtest: credentials never reach argv, URLs or error text
+ok 15 - credentials never reach argv, URLs or error text
+  ---
+  duration_ms: 26.694207
+  type: 'test'
+  ...
+# Subtest: confine refuses dangling symlinks, links into .git, and node_modules
+ok 16 - confine refuses dangling symlinks, links into .git, and node_modules
+  ---
+  duration_ms: 8.620417
+  type: 'test'
+  ...
+# Subtest: tests run without the runner's secrets in their environment
+ok 17 - tests run without the runner's secrets in their environment
+  ---
+  duration_ms: 565.76691
+  type: 'test'
+  ...
+# Subtest: tasks are scoped to their agent, and a repeated assignment doesn't start twice
+ok 18 - tasks are scoped to their agent, and a repeated assignment doesn't start twice
+  ---
+  duration_ms: 2.047596
+  type: 'test'
+  ...
+# Subtest: a restart marks in-flight tasks failed instead of WORKING forever
+ok 19 - a restart marks in-flight tasks failed instead of WORKING forever
+  ---
+  duration_ms: 0.466814
+  type: 'test'
+  ...
+# Subtest: cancel while queued does nothing; cancel mid-run opens no PR
+ok 20 - cancel while queued does nothing; cancel mid-run opens no PR
+  ---
+  duration_ms: 1.887265
+  type: 'test'
+  ...
+# Subtest: a failed context declaration blocks the PR and says why
+ok 21 - a failed context declaration blocks the PR and says why
+  ---
+  duration_ms: 0.796154
+  type: 'test'
+  ...
+# Subtest: defaults point at Qwen on Fortytwo
+ok 22 - defaults point at Qwen on Fortytwo
+  ---
+  duration_ms: 1.084293
+  type: 'test'
+  ...
+# Subtest: retries rate limits and capacity errors (honouring Retry-After), not auth, quota or billing limits
+ok 23 - retries rate limits and capacity errors (honouring Retry-After), not auth, quota or billing limits
+  ---
+  duration_ms: 42.969517
+  type: 'test'
+  ...
+# Subtest: agent loop over HTTP: parallel tool calls, bad JSON and bad arguments come back as tool errors
+ok 24 - agent loop over HTTP: parallel tool calls, bad JSON and bad arguments come back as tool errors
+  ---
+  duration_ms: 33.518975
+  type: 'test'
+  ...
+# Subtest: polling starts each assigned work item once, as the agent, with the ticket text
+ok 25 - polling starts each assigned work item once, as the agent, with the ticket text
+  ---
+  duration_ms: 3.210731
+  type: 'test'
+  ...
+# Subtest: ADF to text
+ok 26 - ADF to text
+  ---
+  duration_ms: 0.222506
+  type: 'test'
+  ...
+# Subtest: the search covers To Do and In Progress, optional projects, and every page via nextPageToken
+ok 27 - the search covers To Do and In Progress, optional projects, and every page via nextPageToken
+  ---
+  duration_ms: 0.590768
+  type: 'test'
+  ...
+# Subtest: picking up a To Do item moves it to In Progress as the agent
+ok 28 - picking up a To Do item moves it to In Progress as the agent
+  ---
+  duration_ms: 1.346125
+  type: 'test'
+  ...
+# Subtest: failed attempts are retried with backoff, a few times; active, finished or canceled work isn't
+ok 29 - failed attempts are retried with backoff, a few times; active, finished or canceled work isn't
+  ---
+  duration_ms: 2.161513
+  type: 'test'
+  ...
+# Subtest: a failed polled task is picked up again after the backoff, and the attempt is recorded
+ok 30 - a failed polled task is picked up again after the backoff, and the attempt is recorded
+  ---
+  duration_ms: 0.440616
+  type: 'test'
+  ...
+# Subtest: the poll interval has a sane default and a 30 second floor
+ok 31 - the poll interval has a sane default and a 30 second floor
+  ---
+  duration_ms: 0.259084
+  type: 'test'
+  ...
+# Subtest: a finished task commits only what the agent changed, on its own branch
+ok 32 - a finished task commits only what the agent changed, on its own branch
+  ---
+  duration_ms: 2.706205
+  type: 'test'
+  ...
+# Subtest: work the agent didn't finish never becomes a PR: the ticket hears why and the task can be retried
+ok 33 - work the agent didn't finish never becomes a PR: the ticket hears why and the task can be retried
+  ---
+  duration_ms: 0.618461
+  type: 'test'
+  ...
+# Subtest: a failing latest test run blocks the PR; so does a required test run that never happened
+ok 34 - a failing latest test run blocks the PR; so does a required test run that never happened
+  ---
+  duration_ms: 1.048948
+  type: 'test'
+  ...
+# Subtest: the deadline aborts the model call and fails the task
+ok 35 - the deadline aborts the model call and fails the task
+  ---
+  duration_ms: 51.50997
+  type: 'test'
+  ...
+# Subtest: CancelTask aborts the work in flight, not just the status
+ok 36 - CancelTask aborts the work in flight, not just the status
+  ---
+  duration_ms: 0.959519
+  type: 'test'
+  ...
+# Subtest: the model call honours the task's abort signal and isn't retried
+ok 37 - the model call honours the task's abort signal and isn't retried
+  ---
+  duration_ms: 20.957333
+  type: 'test'
+  ...
+# Subtest: runAgent passes the signal to the model and stops when it fires
+ok 38 - runAgent passes the signal to the model and stops when it fires
+  ---
+  duration_ms: 7.857162
+  type: 'test'
+  ...
+# Subtest: tool results are capped, long files are read in pages, and old output leaves the conversation
+ok 39 - tool results are capped, long files are read in pages, and old output leaves the conversation
+  ---
+  duration_ms: 8.399214
+  type: 'test'
+  ...
+# Subtest: deadline config: default 20 minutes, bounded
+ok 40 - deadline config: default 20 minutes, bounded
+  ---
+  duration_ms: 0.442728
+  type: 'test'
+  ...
+# Subtest: the bridge client uses the runner's own secret, never the master bridge secret
+ok 41 - the bridge client uses the runner's own secret, never the master bridge secret
+  ---
+  duration_ms: 0.632332
+  type: 'test'
+  ...
+# Subtest: a restarted runner marks stale WORKING tasks failed and retryable
+ok 42 - a restarted runner marks stale WORKING tasks failed and retryable
+  ---
+  duration_ms: 0.824544
+  type: 'test'
+  ...
+# Subtest: PR titles: short imperative summaries are kept; paragraphs and test reports fall back to the ticket
+ok 43 - PR titles: short imperative summaries are kept; paragraphs and test reports fall back to the ticket
+  ---
+  duration_ms: 0.491564
+  type: 'test'
+  ...
+# Subtest: Lessel client: MCP as the agent first, the runner link when MCP is refused
+ok 44 - Lessel client: MCP as the agent first, the runner link when MCP is refused
+  ---
+  duration_ms: 0.622316
+  type: 'test'
+  ...
+# Subtest: the sandbox environment holds no secrets
+ok 45 - the sandbox environment holds no secrets
+  ---
+  duration_ms: 1.513485
+  type: 'test'
+  ...
+# Subtest: tests run in a copy without .git: they can't plant hooks or touch the real tree
+ok 46 - tests run in a copy without .git: they can't plant hooks or touch the real tree
+  ---
+  duration_ms: 511.323295
+  type: 'test'
+  ...
+# Subtest: without a sandbox user, tests are refused (fail closed) unless explicitly allowed
+ok 47 - without a sandbox user, tests are refused (fail closed) unless explicitly allowed
+  ---
+  duration_ms: 409.911393
+  type: 'test'
+  ...
+# Subtest: leftover processes die with the run's process group; timeouts and aborts kill the group
+ok 48 - leftover processes die with the run's process group; timeouts and aborts kill the group
+  ---
+  duration_ms: 2280.957538
+  type: 'test'
+  ...
+# Subtest: update_dependency validates its input and copies back only package.json and package-lock.json
+ok 49 - update_dependency validates its input and copies back only package.json and package-lock.json
+  ---
+  duration_ms: 24.094784
+  type: 'test'
+  ...
+# Subtest: update_dependency refuses a lockfile the sandbox turned into a symlink
+ok 50 - update_dependency refuses a lockfile the sandbox turned into a symlink
+  ---
+  duration_ms: 22.072701
+  type: 'test'
+  ...
+# Subtest: a tracked symlink in the tree isn't followed when the copy is handed to the sandbox user
+ok 51 - a tracked symlink in the tree isn't followed when the copy is handed to the sandbox user
+  ---
+  duration_ms: 478.041595
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4934.276512
+
+# exit code: 0
